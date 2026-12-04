@@ -26,6 +26,44 @@ EXPECTED_SHEETS = [
     "FUENTES",
 ]
 
+SAN_FIXTURES = {
+    ("Lavamanos", "Privado"): 1,
+    ("Inodoro - Tanque", "Privado"): 3,
+    ("Inodoro - Fluxómetro", "Público"): 10,
+}
+AF_FIXTURES = {
+    ("Lavamanos", "Privado"): 0.75,
+    ("Inodoro - Tanque", "Privado"): 3,
+    ("Inodoro - Fluxómetro", "Público"): 10,
+}
+SAN_HUNTER_TANK = {
+    1: 3.0,
+    2: 5.0,
+    3: 6.5,
+    4: 8.0,
+    5: 9.4,
+    6: 10.7,
+    7: 11.8,
+    8: 12.8,
+    9: 13.7,
+    10: 14.6,
+    12: 16.0,
+    14: 17.0,
+    16: 18.0,
+    18: 18.8,
+    20: 19.6,
+    25: 21.5,
+    30: 23.3,
+    35: 24.9,
+}
+AF_HUNTER_TANK = {
+    3: 0.12,
+    4: 0.46,
+    5: 0.23,
+    6: 0.25,
+    10: 0.34,
+}
+
 
 def col_letter(value: str) -> str:
     return re.sub(r"\d+", "", value)
@@ -230,76 +268,162 @@ def audit_workbook(path: Path) -> dict:
     }
 
 
-def independent_cases() -> list[dict]:
-    san = {
-        ("Lavamanos", "Privado"): 1,
-        ("Inodoro - Tanque", "Privado"): 3,
-        ("Inodoro - Fluxómetro", "Público"): 10,
-    }
-    af = {
-        ("Lavamanos", "Privado"): 0.75,
-        ("Inodoro - Tanque", "Privado"): 3,
-        ("Inodoro - Fluxómetro", "Público"): 10,
-    }
-    san_hunter_tank = {
-        1: 3.0,
-        2: 5.0,
-        3: 6.5,
-        4: 8.0,
-        5: 9.4,
-        6: 10.7,
-        7: 11.8,
-        8: 12.8,
-        9: 13.7,
-        10: 14.6,
-        12: 16.0,
-        14: 17.0,
-        16: 18.0,
-        18: 18.8,
-        20: 19.6,
-        25: 21.5,
-        30: 23.3,
-        35: 24.9,
-    }
-    af_hunter = {
-        3: 0.12,
-        4: 0.46,
-        5: 0.23,
-        6: 0.25,
-        10: 0.34,
-    }
+def compare_independent_table_data(path: Path) -> list[dict]:
+    workbook = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    findings = []
 
+    def compare_cell(sheet: str, cell: str, python_value: object) -> None:
+        excel_value = workbook[sheet][cell].value
+        matches = (
+            isinstance(excel_value, (int, float))
+            and isinstance(python_value, (int, float))
+            and math.isclose(excel_value, python_value, rel_tol=1e-9, abs_tol=1e-9)
+        )
+        if excel_value == python_value or matches:
+            return
+        findings.append(
+            {
+                "severity": "ALTO",
+                "sheet": sheet,
+                "cell": cell,
+                "finding": "Diferencia entre tabla Excel y diccionario de pruebas",
+                "excel_value": excel_value,
+                "python_value": python_value,
+                "difference": (
+                    excel_value - python_value
+                    if isinstance(excel_value, (int, float))
+                    and isinstance(python_value, (int, float))
+                    else "Los valores no coinciden"
+                ),
+            }
+        )
+
+    san = workbook["TAB_SAN"]
+    san_fixture_rows = {
+        (san.cell(row, 1).value, san.cell(row, 2).value): row
+        for row in range(4, san.max_row + 1)
+        if san.cell(row, 1).value and san.cell(row, 2).value
+    }
+    for key, value in SAN_FIXTURES.items():
+        row = san_fixture_rows.get(key)
+        if row is None:
+            findings.append(
+                {
+                    "severity": "ALTO",
+                    "sheet": "TAB_SAN",
+                    "cell": "A5:C25",
+                    "finding": "Artefacto sintético no encontrado en la tabla Excel",
+                    "excel_value": None,
+                    "python_value": {"fixture": key, "UD": value},
+                    "difference": "No existe la fila correspondiente en TAB_SAN",
+                }
+            )
+        else:
+            compare_cell("TAB_SAN", f"C{row}", value)
+
+    san_hunter_rows = {
+        san.cell(row, 7).value: row
+        for row in range(4, san.max_row + 1)
+        if san.cell(row, 7).value is not None
+    }
+    for point, value in SAN_HUNTER_TANK.items():
+        row = san_hunter_rows.get(point)
+        if row is None:
+            findings.append(
+                {
+                    "severity": "ALTO",
+                    "sheet": "TAB_SAN",
+                    "cell": "G5:H22",
+                    "finding": "Punto Hunter sintético no encontrado en la tabla Excel",
+                    "excel_value": None,
+                    "python_value": {"UD": point, "gpm": value},
+                    "difference": "No existe el punto correspondiente en TAB_SAN",
+                }
+            )
+        else:
+            compare_cell("TAB_SAN", f"H{row}", value)
+
+    af = workbook["TAB_AF"]
+    af_fixture_rows = {
+        (af.cell(row, 1).value, af.cell(row, 2).value): row
+        for row in range(4, af.max_row + 1)
+        if af.cell(row, 1).value and af.cell(row, 2).value
+    }
+    for key, value in AF_FIXTURES.items():
+        row = af_fixture_rows.get(key)
+        if row is None:
+            findings.append(
+                {
+                    "severity": "ALTO",
+                    "sheet": "TAB_AF",
+                    "cell": "A5:C26",
+                    "finding": "Artefacto sintético no encontrado en la tabla Excel",
+                    "excel_value": None,
+                    "python_value": {"fixture": key, "UA_AF": value},
+                    "difference": "No existe la fila correspondiente en TAB_AF",
+                }
+            )
+        else:
+            compare_cell("TAB_AF", f"C{row}", value)
+
+    af_hunter_rows = {
+        af.cell(row, 7).value: row
+        for row in range(4, af.max_row + 1)
+        if af.cell(row, 7).value is not None
+    }
+    for point, value in AF_HUNTER_TANK.items():
+        row = af_hunter_rows.get(point)
+        if row is None:
+            findings.append(
+                {
+                    "severity": "ALTO",
+                    "sheet": "TAB_AF",
+                    "cell": "G5:H112",
+                    "finding": "Punto Hunter sintético no encontrado en la tabla Excel",
+                    "excel_value": None,
+                    "python_value": {"UA": point, "L/s": value},
+                    "difference": "No existe el punto correspondiente en TAB_AF",
+                }
+            )
+        else:
+            compare_cell("TAB_AF", f"H{row}", value)
+
+    workbook.close()
+    return findings
+
+
+def independent_cases() -> list[dict]:
     cases = []
     cases.append(
         {
             "case": "Lavamanos privado",
-            "UD": san[("Lavamanos", "Privado")],
-            "UA_AF": af[("Lavamanos", "Privado")],
+            "UD": SAN_FIXTURES[("Lavamanos", "Privado")],
+            "UA_AF": AF_FIXTURES[("Lavamanos", "Privado")],
         }
     )
     cases.append(
         {
             "case": "Inodoro de tanque privado",
-            "UD": san[("Inodoro - Tanque", "Privado")],
-            "UA_AF": af[("Inodoro - Tanque", "Privado")],
+            "UD": SAN_FIXTURES[("Inodoro - Tanque", "Privado")],
+            "UA_AF": AF_FIXTURES[("Inodoro - Tanque", "Privado")],
         }
     )
     cases.append(
         {
             "case": "Inodoro fluxómetro público",
-            "UD": san[("Inodoro - Fluxómetro", "Público")],
-            "UA_AF": af[("Inodoro - Fluxómetro", "Público")],
+            "UD": SAN_FIXTURES[("Inodoro - Fluxómetro", "Público")],
+            "UA_AF": AF_FIXTURES[("Inodoro - Fluxómetro", "Público")],
         }
     )
 
-    ud_ramal = sum([san[("Lavamanos", "Privado")], san[("Inodoro - Tanque", "Privado")], san[("Inodoro - Fluxómetro", "Público")]])
-    ua_ramal = sum([af[("Lavamanos", "Privado")], af[("Inodoro - Tanque", "Privado")], af[("Inodoro - Fluxómetro", "Público")]])
+    ud_ramal = sum(SAN_FIXTURES.values())
+    ua_ramal = sum(AF_FIXTURES.values())
     cases.append(
         {
             "case": "Ramal sintético de varios artefactos",
             "UD_acumuladas": ud_ramal,
             "UA_AF_acumuladas": ua_ramal,
-            "Hunter_sanitario_punto_requerido": next((k for k in san_hunter_tank if k >= ud_ramal), None),
+            "Hunter_sanitario_punto_requerido": first_tabulated_point(SAN_HUNTER_TANK, ud_ramal),
             "Nota": "Usado solo para validar procedimiento; no representa datos reales",
         }
     )
@@ -354,7 +478,7 @@ def independent_cases() -> list[dict]:
         {
             "case": "Hunter AF 4 UA",
             "UA": 4,
-            "valor_tabla_L_s": af_hunter[4],
+            "valor_tabla_L_s": AF_HUNTER_TANK[4],
             "alerta": "Valor no monótono respecto a 3 UA y 5 UA; requiere confirmación",
         }
     )
@@ -368,17 +492,17 @@ def first_tabulated_point(table: dict, accumulated: float) -> float | None:
     return None
 
 
-def hunter_selection_status(selected: object, accumulated: float, maximum: float) -> str:
+def hunter_selection_status(selected: object, accumulated: float, table: dict) -> str:
     if selected is None:
         return "DATOS INCOMPLETOS"
     if not isinstance(selected, (int, float)):
         return "NO TABULADO"
-    if accumulated > maximum:
+    if accumulated > max(table):
         return "FUERA DE TABLA HUNTER"
+    if selected not in table:
+        return "NO TABULADO"
     if selected < accumulated:
         return "PUNTO TABLA INFERIOR A UNIDADES"
-    if selected > maximum:
-        return "NO TABULADO"
     return "OK"
 
 
@@ -402,15 +526,8 @@ def detect_excel_engine() -> dict:
 
 
 def run_asserted_independent_tests() -> list[dict]:
-    san_tank = {
-        1: 3.0, 2: 5.0, 3: 6.5, 4: 8.0, 5: 9.4, 6: 10.7,
-        7: 11.8, 8: 12.8, 9: 13.7, 10: 14.6, 12: 16.0,
-        14: 17.0, 16: 18.0, 18: 18.8, 20: 19.6, 25: 21.5,
-        30: 23.3, 35: 24.9,
-    }
-    af_tank = {
-        3: 0.12, 4: 0.46, 5: 0.23, 6: 0.25, 10: 0.34,
-    }
+    san_tank = SAN_HUNTER_TANK
+    af_tank = AF_HUNTER_TANK
     results = []
 
     point = first_tabulated_point(san_tank, 14)
@@ -418,19 +535,27 @@ def run_asserted_independent_tests() -> list[dict]:
     assert san_tank[point] == 17.0
     results.append({"test": "Hunter sanitario válido 14 UD", "pass": True, "point": point, "gpm": san_tank[point]})
 
-    status = hunter_selection_status(10, 14, 35)
+    status = hunter_selection_status(14, 14, san_tank)
+    assert status == "OK"
+    results.append({"test": "Punto Hunter sanitario válido 14 UD", "pass": True, "status": status})
+
+    status = hunter_selection_status(12, 14, san_tank)
     assert status == "PUNTO TABLA INFERIOR A UNIDADES"
     results.append({"test": "Punto Hunter inferior a unidades acumuladas", "pass": True, "status": status})
 
-    status = hunter_selection_status(35, 36, 35)
+    status = hunter_selection_status(15, 14, san_tank)
+    assert status == "NO TABULADO"
+    results.append({"test": "Punto Hunter no existente en tabla", "pass": True, "status": status})
+
+    status = hunter_selection_status(35, 36, san_tank)
     assert status == "FUERA DE TABLA HUNTER"
     results.append({"test": "Demanda superior al máximo sanitario", "pass": True, "status": status})
 
-    status = hunter_selection_status("NO TABULADO", 14, 35)
+    status = hunter_selection_status("NO TABULADO", 14, san_tank)
     assert status == "NO TABULADO"
     results.append({"test": "Resultado NO TABULADO", "pass": True, "status": status})
 
-    status = hunter_selection_status(None, 14, 35)
+    status = hunter_selection_status(None, 14, san_tank)
     assert status == "DATOS INCOMPLETOS"
     results.append({"test": "Datos incompletos", "pass": True, "status": status})
 
@@ -503,6 +628,19 @@ def main() -> int:
     report = audit_workbook(master)
     report["independent_cases"] = independent_cases()
     report["independent_assertions"] = run_asserted_independent_tests()
+    table_findings = compare_independent_table_data(master)
+    report["findings"].extend(table_findings)
+    report["table_comparison"] = {
+        "sheets": ["TAB_SAN", "TAB_AF"],
+        "compared_values": (
+            len(SAN_FIXTURES)
+            + len(SAN_HUNTER_TANK)
+            + len(AF_FIXTURES)
+            + len(AF_HUNTER_TANK)
+        ),
+        "differences": len(table_findings),
+        "pass": not table_findings,
+    }
     report["excel_engine"] = detect_excel_engine()
 
     if args.qa_copy:

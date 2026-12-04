@@ -1,9 +1,17 @@
 # QA técnico correctivo — memoria de plomería REV00
 
 **Fecha:** 2026-12-04  
-**Libro maestro solo lectura:** [MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](../../03_ENGINEERING_CALCULACIONES/00_PLUMBING_MASTER/MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)  
-**Copia sintética:** [QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)  
+**Libro maestro solo lectura:** [MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](../../03_ENGINEERING_CALCULATIONS/00_PLUMBING_MASTER/MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)<br>
+**Copia sintética:** [QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)<br>
 **Script:** [test_plumbing_workbook.py](../../06_AUTOMATION/EXCEL/test_plumbing_workbook.py)
+
+## Historial de correcciones
+
+| Fecha | Corrección | Resultado |
+|---|---|---|
+| 2026-12-04 | Se corrigió `hunter_selection_status()` para recibir la tabla completa y aceptar únicamente puntos existentes; se añadieron los seis casos Hunter sanitarios requeridos. | Los seis casos pasaron con `san_tank`; 15 UD devuelve `NO TABULADO`. |
+| 2026-12-04 | Se añadió comparación de los valores usados por las pruebas sintéticas con las tablas `TAB_SAN` y `TAB_AF` del libro maestro. | Se compararon 29 valores; no se encontraron diferencias. El libro maestro permaneció sin cambios. |
+| 2026-12-04 | Se corrigió el enlace relativo al directorio `03_ENGINEERING_CALCULATIONS`. | El destino corresponde al libro maestro versionado en GitHub. |
 
 ## Corrección del informe anterior
 
@@ -106,13 +114,16 @@ Se conserva sin corrección porque no existe autorización para modificar la tab
 
 `test_plumbing_workbook.py` ahora contiene aserciones independientes para:
 
-- punto Hunter válido;
-- punto inferior a unidades acumuladas;
-- demanda superior al máximo;
-- resultado `NO TABULADO`;
-- datos incompletos;
+- acumulado 14 UD y punto 14 UD: `OK`;
+- acumulado 14 UD y punto 12 UD: `PUNTO TABLA INFERIOR A UNIDADES`;
+- acumulado 14 UD y punto 15 UD: `NO TABULADO` porque no existe en la tabla;
+- acumulado 36 UD: `FUERA DE TABLA HUNTER`;
+- punto seleccionado no numérico: `NO TABULADO`;
+- punto seleccionado vacío: `DATOS INCOMPLETOS`;
 - anomalía 3/4/5 UA;
 - Manning sintético con Q en m³/s, n adimensional, S en m/m y D en metros.
+
+La comparación de datos abre el libro maestro en modo de solo lectura y coteja 29 valores utilizados por los casos independientes y sus aserciones: UD/UA sintéticas, puntos y caudales Hunter sanitarios, y puntos y caudales Hunter de agua fría. El resultado fue cero diferencias.
 
 El script distingue explícitamente:
 
@@ -124,6 +135,7 @@ El script distingue explícitamente:
 
 Se verificó el motor compatible mediante detección de ejecutables `soffice`/`LibreOffice`. No se encontró uno disponible en el entorno. Por tanto:
 
+- las pruebas automatizadas independientes finalizaron correctamente: 9/9 aserciones; además, la comparación de 29 valores de `TAB_SAN` y `TAB_AF` no encontró diferencias;
 - no se ejecutaron fórmulas en un motor Excel;
 - no se afirma que una fórmula haya sido recalculada;
 - no se simularon resultados de LibreOffice o Excel.
