@@ -5,6 +5,8 @@ import json
 import re
 import shutil
 import sys
+import math
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -169,6 +171,47 @@ def audit_workbook(path: Path) -> dict:
                 }
             )
 
+    wb_formula = openpyxl.load_workbook(path, data_only=False, read_only=False)
+    san = wb_formula["SAN_RAMAL"]
+    assert san["G6"].value == "Q Hunter (L/s)"
+    assert san["H6"].value == "Pendiente S (m/m)"
+    assert san["I6"].value == "n Manning"
+    assert san["J6"].value == "D calculado (m)"
+    assert san["J7"].value == '=IF(OR(G7="",H7="",I7=""),"",1.548*((I7*(G7/1000))/SQRT(H7))^(3/8))'
+    findings.append({
+        "severity": "BAJO",
+        "sheet": "SAN_RAMAL",
+        "cell": "G5:J7",
+        "finding": "Manning consistente con los encabezados",
+        "evidence": "G=L/s, H=S m/m, I=n Manning, J=m; J7 convierte G7 de L/s a m³/s y usa n/S.",
+    })
+
+    bajantes = wb_formula["SAN_BAJANTES"]
+    assert "D7>MAX(TAB_SAN!$G$5:$G$22)" in bajantes["J7"].value
+    assert "PUNTO MENOR QUE UD" in bajantes["J7"].value
+
+    agua = wb_formula["AGUA_FRIA"]
+    assert 'B9="NO TABULADO"' not in agua["B10"].value
+    assert "ISNUMBER" not in agua["B10"].value
+    findings.append({
+        "severity": "ALTO",
+        "sheet": "AGUA_FRIA",
+        "cell": "B9:B10",
+        "finding": "Control Hunter ajustado puede aceptar NO TABULADO como estado no numérico",
+        "evidence": f"B9={agua['B9'].value}; B10={agua['B10'].value}",
+    })
+
+    tuberias = wb_formula["TUBERIAS_AF"]
+    assert "D7>=C7" not in tuberias["F7"].value
+    findings.append({
+        "severity": "ALTO",
+        "sheet": "TUBERIAS_AF",
+        "cell": "C7:D7/F7",
+        "finding": "No existe control explícito UA tabla >= UA acumuladas",
+        "evidence": f"F7={tuberias['F7'].value}",
+    })
+    wb_formula.close()
+
     sheets = [
         {"name": ws.title, "rows": ws.max_row, "columns": ws.max_column}
         for ws in wb_formula.worksheets
@@ -198,7 +241,26 @@ def independent_cases() -> list[dict]:
         ("Inodoro - Tanque", "Privado"): 3,
         ("Inodoro - Fluxómetro", "Público"): 10,
     }
-    san_hunter_tank = {1: 3, 2: 5, 3: 6.5, 4: 8, 5: 9.4, 6: 10.7}
+    san_hunter_tank = {
+        1: 3.0,
+        2: 5.0,
+        3: 6.5,
+        4: 8.0,
+        5: 9.4,
+        6: 10.7,
+        7: 11.8,
+        8: 12.8,
+        9: 13.7,
+        10: 14.6,
+        12: 16.0,
+        14: 17.0,
+        16: 18.0,
+        18: 18.8,
+        20: 19.6,
+        25: 21.5,
+        30: 23.3,
+        35: 24.9,
+    }
     af_hunter = {
         3: 0.12,
         4: 0.46,
@@ -299,6 +361,107 @@ def independent_cases() -> list[dict]:
     return cases
 
 
+def first_tabulated_point(table: dict, accumulated: float) -> float | None:
+    for point in sorted(table):
+        if point >= accumulated:
+            return point
+    return None
+
+
+def hunter_selection_status(selected: object, accumulated: float, maximum: float) -> str:
+    if selected is None:
+        return "DATOS INCOMPLETOS"
+    if not isinstance(selected, (int, float)):
+        return "NO TABULADO"
+    if accumulated > maximum:
+        return "FUERA DE TABLA HUNTER"
+    if selected < accumulated:
+        return "PUNTO TABLA INFERIOR A UNIDADES"
+    if selected > maximum:
+        return "NO TABULADO"
+    return "OK"
+
+
+def detect_excel_engine() -> dict:
+    names = ["soffice", "libreoffice"]
+    candidates = [
+        shutil.which(name) for name in names
+    ]
+    candidates += [
+        r"C:\Program Files\LibreOffice\program\soffice.exe",
+        r"C:\Program Files (x86)\LibreOffice\program\soffice.exe",
+    ]
+    found = [path for path in candidates if path and os.path.isfile(path)]
+    return {
+        "mode": "engine_compatible",
+        "available": bool(found),
+        "engine": found[0] if found else None,
+        "tests_executed": False,
+        "reason": "LibreOffice no fue localizado" if not found else "Motor localizado; no se ejecutó una recarga/calculación automatizada",
+    }
+
+
+def run_asserted_independent_tests() -> list[dict]:
+    san_tank = {
+        1: 3.0, 2: 5.0, 3: 6.5, 4: 8.0, 5: 9.4, 6: 10.7,
+        7: 11.8, 8: 12.8, 9: 13.7, 10: 14.6, 12: 16.0,
+        14: 17.0, 16: 18.0, 18: 18.8, 20: 19.6, 25: 21.5,
+        30: 23.3, 35: 24.9,
+    }
+    af_tank = {
+        3: 0.12, 4: 0.46, 5: 0.23, 6: 0.25, 10: 0.34,
+    }
+    results = []
+
+    point = first_tabulated_point(san_tank, 14)
+    assert point == 14
+    assert san_tank[point] == 17.0
+    results.append({"test": "Hunter sanitario válido 14 UD", "pass": True, "point": point, "gpm": san_tank[point]})
+
+    status = hunter_selection_status(10, 14, 35)
+    assert status == "PUNTO TABLA INFERIOR A UNIDADES"
+    results.append({"test": "Punto Hunter inferior a unidades acumuladas", "pass": True, "status": status})
+
+    status = hunter_selection_status(35, 36, 35)
+    assert status == "FUERA DE TABLA HUNTER"
+    results.append({"test": "Demanda superior al máximo sanitario", "pass": True, "status": status})
+
+    status = hunter_selection_status("NO TABULADO", 14, 35)
+    assert status == "NO TABULADO"
+    results.append({"test": "Resultado NO TABULADO", "pass": True, "status": status})
+
+    status = hunter_selection_status(None, 14, 35)
+    assert status == "DATOS INCOMPLETOS"
+    results.append({"test": "Datos incompletos", "pass": True, "status": status})
+
+    assert af_tank[3] == 0.12
+    assert af_tank[4] == 0.46
+    assert af_tank[5] == 0.23
+    assert not (af_tank[3] <= af_tank[4] <= af_tank[5])
+    results.append({
+        "test": "Anomalía Hunter AF 4 UA",
+        "pass": True,
+        "values": {"3 UA": af_tank[3], "4 UA": af_tank[4], "5 UA": af_tank[5]},
+        "academic_confirmation_required": True,
+    })
+
+    q_m3s = 0.001
+    n = 0.009
+    slope = 0.005
+    diameter_m = 1.548 * ((n * q_m3s) / math.sqrt(slope)) ** (3 / 8)
+    assert math.isclose(diameter_m, 0.053586454, rel_tol=1e-6)
+    results.append({
+        "test": "Manning sintético y dimensional",
+        "pass": True,
+        "formula": "D=1.548*(n*Q/sqrt(S))^(3/8)",
+        "Q_m3_s": q_m3s,
+        "n": n,
+        "S_m_per_m": slope,
+        "D_m": diameter_m,
+    })
+    return results
+
+
 def create_qa_copy(master: Path, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(master, output)
@@ -339,6 +502,8 @@ def main() -> int:
 
     report = audit_workbook(master)
     report["independent_cases"] = independent_cases()
+    report["independent_assertions"] = run_asserted_independent_tests()
+    report["excel_engine"] = detect_excel_engine()
 
     if args.qa_copy:
         create_qa_copy(master, args.qa_copy)

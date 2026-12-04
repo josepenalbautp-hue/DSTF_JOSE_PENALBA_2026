@@ -7694,6 +7694,27 @@
       "cell": "B5:B10",
       "finding": "Entradas hidráulicas sin validación de datos",
       "evidence": "No existen reglas dataValidation en el rango de entrada."
+    },
+    {
+      "severity": "BAJO",
+      "sheet": "SAN_RAMAL",
+      "cell": "G5:J7",
+      "finding": "Manning consistente con los encabezados",
+      "evidence": "G=L/s, H=S m/m, I=n Manning, J=m; J7 convierte G7 de L/s a m³/s y usa n/S."
+    },
+    {
+      "severity": "ALTO",
+      "sheet": "AGUA_FRIA",
+      "cell": "B9:B10",
+      "finding": "Control Hunter ajustado puede aceptar NO TABULADO como estado no numérico",
+      "evidence": "B9==IF(B7=\"\",\"\",IF(B7>1000,IF(SUMIFS(TAB_AF!$J$5:$J$112,TAB_AF!$G$5:$G$112,B7)=0,\"NO TABULADO\",SUMIFS(TAB_AF!$J$5:$J$112,TAB_AF!$G$5:$G$112,B7)),IF(B8=\"Tanque\",IF(SUMIFS(TAB_AF!$H$5:$H$112,TAB_AF!$G$5:$G$112,B7)=0,\"NO TABULADO\",SUMIFS(TAB_AF!$H$5:$H$112,TAB_AF!$G$5:$G$112,B7)),IF(SUMIFS(TAB_AF!$I$5:$I$112,TAB_AF!$G$5:$G$112,B7)=0,\"NO TABULADO\",SUMIFS(TAB_AF!$I$5:$I$112,TAB_AF!$G$5:$G$112,B7))))); B10==IF(B5=0,\"PENDIENTE DE INVENTARIO\",IF(B7=\"\",\"SELECCIONAR PUNTO HUNTER\",IF(B7>=B5,\"OK\",\"PUNTO TABLA INFERIOR A UA\")))"
+    },
+    {
+      "severity": "ALTO",
+      "sheet": "TUBERIAS_AF",
+      "cell": "C7:D7/F7",
+      "finding": "No existe control explícito UA tabla >= UA acumuladas",
+      "evidence": "F7==IF(D7=\"\",\"\",IF(D7>1000,IF(SUMIFS(TAB_AF!$J$5:$J$112,TAB_AF!$G$5:$G$112,D7)=0,\"NO TABULADO\",SUMIFS(TAB_AF!$J$5:$J$112,TAB_AF!$G$5:$G$112,D7)),IF(E7=\"Tanque\",IF(SUMIFS(TAB_AF!$H$5:$H$112,TAB_AF!$G$5:$G$112,D7)=0,\"NO TABULADO\",SUMIFS(TAB_AF!$H$5:$H$112,TAB_AF!$G$5:$G$112,D7)),IF(SUMIFS(TAB_AF!$I$5:$I$112,TAB_AF!$G$5:$G$112,D7)=0,\"NO TABULADO\",SUMIFS(TAB_AF!$I$5:$I$112,TAB_AF!$G$5:$G$112,D7)))))"
     }
   ],
   "independent_cases": [
@@ -7716,7 +7737,7 @@
       "case": "Ramal sintético de varios artefactos",
       "UD_acumuladas": 14,
       "UA_AF_acumuladas": 13.75,
-      "Hunter_sanitario_punto_requerido": null,
+      "Hunter_sanitario_punto_requerido": 14,
       "Nota": "Usado solo para validar procedimiento; no representa datos reales"
     },
     {
@@ -7756,5 +7777,58 @@
       "alerta": "Valor no monótono respecto a 3 UA y 5 UA; requiere confirmación"
     }
   ],
-  "qa_copy": "05_AUDITS\\COPILOT\\QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx"
+  "independent_assertions": [
+    {
+      "test": "Hunter sanitario válido 14 UD",
+      "pass": true,
+      "point": 14,
+      "gpm": 17.0
+    },
+    {
+      "test": "Punto Hunter inferior a unidades acumuladas",
+      "pass": true,
+      "status": "PUNTO TABLA INFERIOR A UNIDADES"
+    },
+    {
+      "test": "Demanda superior al máximo sanitario",
+      "pass": true,
+      "status": "FUERA DE TABLA HUNTER"
+    },
+    {
+      "test": "Resultado NO TABULADO",
+      "pass": true,
+      "status": "NO TABULADO"
+    },
+    {
+      "test": "Datos incompletos",
+      "pass": true,
+      "status": "DATOS INCOMPLETOS"
+    },
+    {
+      "test": "Anomalía Hunter AF 4 UA",
+      "pass": true,
+      "values": {
+        "3 UA": 0.12,
+        "4 UA": 0.46,
+        "5 UA": 0.23
+      },
+      "academic_confirmation_required": true
+    },
+    {
+      "test": "Manning sintético y dimensional",
+      "pass": true,
+      "formula": "D=1.548*(n*Q/sqrt(S))^(3/8)",
+      "Q_m3_s": 0.001,
+      "n": 0.009,
+      "S_m_per_m": 0.005,
+      "D_m": 0.053586454288606505
+    }
+  ],
+  "excel_engine": {
+    "mode": "engine_compatible",
+    "available": false,
+    "engine": null,
+    "tests_executed": false,
+    "reason": "LibreOffice no fue localizado"
+  }
 }

@@ -1,122 +1,133 @@
-# QA técnico del Excel — memoria de plomería REV00
+# QA técnico correctivo — memoria de plomería REV00
 
 **Fecha:** 2026-12-04  
-**Libro auditoría:** [MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](../../03_ENGINEERING_CALCULATIONS/00_PLUMBING_MASTER/MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)  
+**Libro maestro solo lectura:** [MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](../../03_ENGINEERING_CALCULACIONES/00_PLUMBING_MASTER/MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)  
 **Copia sintética:** [QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx](QA_COPY_MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx)  
 **Script:** [test_plumbing_workbook.py](../../06_AUTOMATION/EXCEL/test_plumbing_workbook.py)
 
-## Alcance y limitación
+## Corrección del informe anterior
 
-Se auditaron únicamente estructura y lógica. No se completó el inventario arquitectónico ni se modificó el libro maestro. Las cantidades usadas en la copia QA están identificadas como sintéticas.
+El informe inicial contenía un hallazgo crítico incorrecto sobre Manning. Fue retirado tras verificar los encabezados reales del libro.
 
-La inspección estática utilizó `openpyxl 3.1.5`; no se encontró LibreOffice/Excel en el entorno para recalcular fórmulas. `openpyxl` leyó fórmulas y valores almacenados, pero no ejecutó el motor de cálculo. Los resultados independientes se calcularon con Python/pypdf y se indican como tales.
+| Hallazgo previo | Corrección |
+|---|---|
+| CRÍTICO: `SAN_RAMAL!J7:J36` intercambia pendiente y Manning. | RETIRADO. La fórmula no intercambia columnas. |
+| `TAB_AF!G4:H4` tenía la anomalía 4 UA. | CORREGIDO. En la tabla real corresponde a `TAB_AF!G5:H5=3 UA/0.12 L/s`, `G6:H6=4 UA/0.46 L/s` y `G7:H7=5 UA/0.23 L/s`. |
+| Manning debía corregirse. | NO SE CORRIGE. La fórmula coincide con la estructura exigida por la lámina. |
 
-## Resultado ejecutivo
+## Verificación de Manning
 
-El libro puede servir como plantilla estructurada, pero **no está listo para emitir dimensionamiento final**. La fórmula de Manning de `SAN_RAMAL` usa n, S y Q en posiciones incompatibles con la ecuación transcrita en DSTF-01 p.17. Además, `SAN_RAMAL` y `TUBERIAS_AF` no cuentan con controles completos para puntos Hunter inferiores o fuera del rango tabulado.
+Los encabezados reales de `SAN_RAMAL` son:
 
-No se encontraron referencias a hojas inexistentes en las 1,525 fórmulas revisadas ni errores almacenados detectables con los datos vacíos actuales.
+- G: `Caudal Hunter (L/s)`
+- H: `Pendiente S (m/m)`
+- I: `n Manning`
+- J: `D calculado (m)`
 
-## Hallazgos
+La fórmula original se conserva sin modificación:
+
+```text
+=IF(OR(G7="",H7="",I7=""),"",1.548*((I7*(G7/1000))/SQRT(H7))^(3/8))
+```
+
+Corresponde a:
+
+```text
+D = 1.548 * (n * Q / sqrt(S))^(3/8)
+```
+
+Se verificó que `G7/1000` convierte L/s a m³/s y que `H7` es la pendiente `S`. DSTF-01 p.17 también expresa `D` en pulgadas después de la transformación tabulada. La coherencia dimensional entre el resultado de Manning en metros y la conversión posterior a pulgadas requiere control de unidad, pero no hay intercambio entre Manning y pendiente.
+
+Caso sintético independiente:
+
+- Q = 0.001 m³/s
+- n = 0.009
+- S = 0.005 m/m
+- D calculado = 0.053586454 m
+
+El cálculo utiliza únicamente unidades explícitas; no representa un diseño real.
+
+## Resultado ejecutivo correctivo
+
+No se modificó el libro maestro ni se alteraron tablas académicas. La auditoría estática encontró 1,525 fórmulas y ninguna referencia a hojas inexistentes. Las pruebas mediante motor Excel no fueron ejecutadas porque no se encontró LibreOffice/Excel disponible en el entorno.
+
+Los controles Hunter requieren refuerzo en algunas hojas, pero no se encontró el falso problema crítico de Manning retirado en esta revisión.
+
+## Controles Hunter revalidados
+
+| Hoja | Comportamiento observado | Evaluación |
+|---|---|---|
+| `SAN_RAMAL` | `M7:M36` verifica si el punto seleccionado es menor que las UD acumuladas. `D7:D36` acumula por `INVENTARIO!F7:F206`. | Detecta punto inferior. No se encontró control específico de demanda superior a 35 UD en `SAN_RAMAL`; agregar bloque antes del cálculo. |
+| `SAN_BAJANTES` | `J7:J26` contiene `D7>MAX(TAB_SAN!G5:G22)`, control de punto menor y control `r_s`. | El bloqueo principal existe para >35 UD. No extrapola Hunter ni Wyly–Eaton. |
+| `AGUA_FRIA` | `B9` obtiene el caudal ajustado; `B10` compara `B7>=B5`. | Si `B9` devuelve `NO TABULADO`, `B10` no contempla expresamente que no sea numérico. Debe incorporar una guarda numérica. |
+| `TUBERIAS_AF` | `C7:C36` acumula UA por tramo y `F7:F36` selecciona Hunter. | No existe una comparación explícita `UA Hunter tabla >= UA acumuladas` en las filas. Debe agregarla. |
+
+Las fórmulas que reciben `NO TABULADO` deben guardarse contra operaciones aritméticas. En particular, la velocidad y Hazen-Williams deben depender de que el caudal sea numérico.
+
+## Hallazgos vigentes
 
 | Severidad | Hoja/celda | Evidencia | Efecto potencial | Recomendación |
 |---|---|---|---|---|
-| CRÍTICO | `SAN_RAMAL!J7:J36` | Fórmula: `=1.548*((I7*(G7/1000))/SQRT(H7))^(3/8)`. La fórmula usa el valor de pendiente de `I7` multiplicando Q, y el Manning `H7` dentro de la raíz. DSTF-01 p.17 expresa `D = 1.548*(N*Q/sqrt(S))^(3/8)`. | Intercambia matemáticamente Manning y pendiente. Puede subdimensionar o sobredimensionar colectoras. | No adoptar el resultado. Autorizar una corrección: Q en unidades compatibles, `N*Q/sqrt(S)`, conversión del resultado según la ecuación y unidades originales de la lámina. |
-| ALTO | `SAN_RAMAL!M7:M36` | `M7` compara `E7<D7`, pero no compara `D7` con el máximo tabulado `35 UD`. | UD acumuladas mayores que 35 pueden aparecer como `PUNTO MENOR QUE UD` u otro estado, sin advertencia específica `FUERA DE TABLA HUNTER`. | Agregar primero la prueba `D>35`, luego la prueba del punto mínimo. |
-| ALTO | `TUBERIAS_AF!D7:D36` | No existe en las filas una fórmula que compare `UA Hunter tabla` con `UA acumuladas`. `F7` puede devolver una selección o `NO TABULADO`, pero no existe control explícito `D>=C`. | Se podría admitir una UA manual inferior a las UA acumuladas. | Incorporar un control equivalente a `UA tabla >= UA acumuladas`, con estado distinto para fuera de rango. |
-| ALTO | `AGUA_FRIA!B7/B9/B10` | `B9` consulta el Hunter ajustado; `B10` solamente verifica `B7>=B5` y no verifica si `B9="NO TABULADO"`. | Para un punto no definido o fuera de rango puede aparecer `OK` si el número manual es mayor que las UA acumuladas. | Hacer que `B10` dependa también de que `B9` sea numérico y esté dentro del rango tabulado. |
-| ALTO | `TAB_AF!G4/H4` | Fuente DSTF-03-04 p.9: `4 UA -> 0.46 L/s`, mientras `3 UA -> 0.12 L/s` y `5 UA -> 0.23 L/s`. | La inversión de magnitud puede generar una demanda de diseño errónea exactamente en 4 UA. | Conservar el valor original sin corregirlo; exigir confirmación escrita del profesor/fuente antes de usarlo. |
-| ALTO | `SAN_BAJANTES!J7:J26` | Sí detecta `D>35`, punto menor y fuera de rango `r_s`, pero el cálculo depende de Hunter disponible hasta 35 UD. | No puede dimensionar una bajante con más de 35 UD sin una tabla Hunter extendida. | Mantener bloqueo hasta disponer de una fuente académica autorizada. |
-| ALTO | `TUBERIAS_AF!N7:AB36` | Las fórmulas gestionan bien datos faltantes (`PENDIENTE`, `SELECCIONAR ARTEFACTO`, `SIN CÁLCULO`) en muchas celdas. Sin embargo, no se encontraron datos de entrada reales ni validaciones en la mayoría de los rangos hidráulicos. | Controles pueden mostrarse como pendientes, pero otros campos hidráulicos pueden aceptar texto o valores negativos. | Validar unidades, rangos positivos y obligatoriedad antes de liberar cálculos. |
-| MEDIO | `BOMBEO!B5:B10` | No existen reglas `dataValidation`; `B13` sí queda en `DATOS INCOMPLETOS` si faltan entradas. | La hoja no selecciona bomba definitiva, pero admite datos sin control de tipo/rango. | Agregar validación numérica positiva y `0<η<=1`; mantener estado preliminar hasta datos completos. |
-| MEDIO | `TUBERIAS_AF!A7:Z36` | Solo existe una regla de validación: `E7:E36`. No cubre Q, D, L, presión, C, elevación o artefacto terminal. | Datos mal tipados pueden generar cálculos engañosos o estados pendientes ambiguos. | Crear reglas específicas por campo y rangos admisibles. |
-| MEDIO | `INVENTARIO`, `SAN_RAMAL`, `SAN_BAJANTES`, `AGUA_FRIA` | La auditoría detectó fórmulas repetitivas consistentes en columnas, pero el motor de cálculo no pudo ejecutarlas con openpyxl. | No se verificó el comportamiento de cálculo en Excel. | Ejecutar la copia QA en LibreOffice/Excel con el complemento habilitado y guardar fórmulas recalculadas. |
-| BAJO | `TUBERIAS_AF!AB7:AB36` | El control compara presión mínima y presión máxima/referencia superior cuando existe, pero el mensaje puede no explicar qué campo falta. | Riesgo menor de interpretación incorrecta. | Agregar `PENDIENTE: completar P entrada/P salida/artefacto`. |
+| ALTO | `SAN_RAMAL!M7:M36` | Controla `E7<D7`, pero no contiene en `M7` una prueba explícita `D7>35`. | Una demanda superior al máximo puede no etiquetarse específicamente como fuera de tabla. | Agregar estado `FUERA DE TABLA HUNTER` previo al cálculo; no extrapolar. |
+| ALTO | `SAN_BAJANTES!J7:J26` | Primero controla `D>MAX(TAB_SAN!G5:G22)`, después punto y diámetro. | Depende de la tabla sanitaria limitada a 35 UD. | Mantener bloqueo hasta disponer de tabla extendida autorizada. |
+| ALTO | `AGUA_FRIA!B9:B10` | `B10=IF(B5=0,"PENDIENTE DE INVENTARIO",IF(B7="","SELECCIONAR PUNTO HUNTER",IF(B7>=B5,"OK","PUNTO TABLA INFERIOR A UA")))`. No incluye `ISNUMBER(B9)` ni `B9="NO TABULADO"`. | Puede producir estados engañosos si el punto devuelve texto o el resultado no es numérico. | Usar `AND(ISNUMBER(B9),B7>=B5)` y estado `NO TABULADO`. |
+| ALTO | `TUBERIAS_AF!C7:F36` | No existe comparación explícita entre `D7` y `C7`, ni guarda antes de usar `F7`. | La selección manual puede ser inferior a las UA acumuladas o `NO TABULADO` puede entrar en cálculos posteriores. | Agregar control `D>=C` y guardas `IF(NOT(ISNUMBER(F7)),...)`. |
+| ALTO | `TAB_AF!G5:H7` | 3 UA=0.12 L/s; 4 UA=0.46 L/s; 5 UA=0.23 L/s. Fuente DSTF-03-04 p.9. | El cambio entre 3, 4 y 5 UA no es monótono. | Conservar los datos originales; confirmar académicamente antes de usar exactamente 4 UA. |
+| ALTO | `TUBERIAS_AF!N7:AB36` | Algunos cálculos pueden recibir `NO TABULADO`, texto o datos incompletos. | Riesgo de `#VALUE!` o cálculo con entradas parciales. | Encerrar cálculos por `IF(NOT(ISNUMBER(...)))` y validar datos numéricos positivos. |
+| MEDIO | `TUBERIAS_AF!E7:E36` | Solo se encontró validación explícita en `E7:E36` entre las entradas hidráulicas. | Pueden introducirse texto, negativos o unidades incorrectas en otros campos. | Agregar validación numérica por rango y unidad. |
+| MEDIO | `BOMBEO!B5:B10` | No existen reglas `dataValidation`. `B13` mantiene estado incompleto. | No selecciona bomba comercial con datos incompletos, pero admite entradas sin control de tipo/rango. | Agregar rangos positivos y `0<η<=1`; conservar estado preliminar. |
+| MEDIO | Motor de cálculo | No se encontró LibreOffice/Excel. `openpyxl` solo lee fórmulas y valores almacenados. | No se verificó la ejecución real de fórmulas. | Ejecutar la copia QA con LibreOffice o Excel y registrar el motor utilizado. |
 
-## Fórmulas correctas verificadas por inspección
+## Anomalía Hunter ajustado
 
-- `INVENTARIO!I7:I206`: UD sanitaria consultada exclusivamente en `TAB_SAN!A:C`.
-- `INVENTARIO!K7:K206`: UA AF consultada exclusivamente en `TAB_AF!A:C`.
-- `INVENTARIO!J7:J206` y `L7:L206`: cantidad × unidad por artefacto con guardas.
-- `SAN_RAMAL!D7:D36` y `SAN_BAJANTES!D7:D26`: `SUMIFS` por `ID ramal` e `ID bajante` asignados en `INVENTARIO`.
-- `SAN_BAJANTES!H7:H26`: ecuación `((Q/(27.8*r_s^(5/3)))^(3/8))` y comprobación `6/24 <= r_s <= 7/24`.
-- `TUBERIAS_AF!N7:N36`: Hazen-Williams con Q en m³/s y D interior en m.
-- `TUBERIAS_AF!P7:P36`: velocidad `Q/A` con el diámetro interior.
-- `TUBERIAS_AF!Q7:Q36`: conversión psi/m correcta para la estructura del cálculo.
-- `BOMBEO!B11:B13`: guarda datos incompletos y no presenta selección comercial definitiva.
+La referencia correcta en `TAB_AF` es:
+
+- `TAB_AF!G5:H5`: 3 UA → 0.12 L/s.
+- `TAB_AF!G6:H6`: 4 UA → 0.46 L/s.
+- `TAB_AF!G7:H7`: 5 UA → 0.23 L/s.
+
+Se conserva sin corrección porque no existe autorización para modificar la tabla académica. El caso 4 UA queda pendiente de confirmación con el profesor.
 
 ## Casos sintéticos independientes
 
-Los casos siguientes no representan datos del edificio.
+| Caso | Resultado independiente |
+|---|---|
+| Lavamanos privado | UD=1; UA fría=0.75. |
+| Inodoro de tanque privado | UD=3; UA fría=3. |
+| Inodoro fluxómetro público | UD=10; UA fría=10. |
+| Ramal sintético | UD acumuladas=14; UA acumuladas=13.75. Punto Hunter sanitario=14 UD; 17 gpm; 1.07 L/s según `TAB_SAN!G14:I14`. |
+| Bajante sintética | 14 UD dentro del Hunter tabulado. Ecuación de Wyly–Eaton; sin cantidad real adoptada. |
+| Tramo AF completo | Q=0.34 L/s=0.00034 m³/s; D=50.8 mm; C=150; L=20 m; J=0.000747685 m/m; Hf=0.0149537 m; velocidad=0.167750 m/s. |
+| Datos incompletos | Estado esperado `PENDIENTE` o `DATOS INCOMPLETOS`; nunca definitivo. |
+| Demanda superior a Hunter sanitario | 36 UD → `FUERA DE TABLA HUNTER`; máximo disponible=35 UD. |
+| Hunter AF 4 UA | 0.46 L/s; anomalía pendiente de confirmación académica. |
 
-| Caso | Procedimiento independiente | Resultado |
-|---|---|---|
-| Lavamanos privado | DSTF-01 UD=1; DSTF-03-04 UA fría=0.75 | UD=1; UA=0.75 |
-| Inodoro de tanque privado | UD=3; UA fría=3 | UD=3; UA=3 |
-| Inodoro fluxómetro público | UD=10; UA fría=10 | UD=10; UA=10 |
-| Ramal sintético | 1 lavamanos + 1 tanque privado + 1 fluxómetro público | UD acumuladas=14; UA acumuladas=13.75; para 14 UD, primer punto Hunter sanitario tabulado suficiente=14, con 17 gpm / 1.07 L/s. |
-| Bajante sintética | 14 UD acumuladas; Hunter 14; ecuación Wyly–Eaton con `r_s=6/24` | Procedimiento: `D=(Q/(27.8*r_s^(5/3)))^(3/8)`, con Q=17 gpm y D en pulgadas. El resultado no se publica como diseño real. |
-| Tramo AF completo | Q=0.34 L/s=0.00034 m³/s; D=50.8 mm=0.0508 m; C=150; L=20 m | J=0.000747685 m/m; Hf=0.0149537 m; velocidad=0.167750 m/s |
-| Datos incompletos | Faltan datos de entrada | Estado esperado: `PENDIENTE / DATOS INCOMPLETOS`; no emitir definitivo |
-| Fuera de rango sanitario | 36 UD acumuladas | `FUERA DE TABLA HUNTER`; límite válido 35 UD |
-| Hunter AF 4 UA | Tabla original | 0.46 L/s; marcado como anomalía no monótona y no debe usarse sin confirmar |
+## Pruebas automatizadas agregadas
 
-## Casos especiales
+`test_plumbing_workbook.py` ahora contiene aserciones independientes para:
 
-### Manning
+- punto Hunter válido;
+- punto inferior a unidades acumuladas;
+- demanda superior al máximo;
+- resultado `NO TABULADO`;
+- datos incompletos;
+- anomalía 3/4/5 UA;
+- Manning sintético con Q en m³/s, n adimensional, S en m/m y D en metros.
 
-- DSTF-01 p.9: colectora horizontal con pendiente mínima de 2% (0.02).
-- DSTF-01 p.17: tabla 0.005 (0.5%) para diámetros ≤12 pulgadas.
-- La hoja no adopta una pendiente por defecto, lo cual evita una corrección silenciosa, pero `J7:J36` contiene una fórmula que requiere autorización antes de corregirse.
+El script distingue explícitamente:
 
-### Hunter sanitario
+1. inspección estática con `openpyxl`;
+2. cálculo independiente con Python;
+3. pruebas mediante motor compatible con Excel, registradas como no ejecutadas si no existe LibreOffice/Excel.
 
-- La tabla disponible llega a 35 UD.
-- El límite está reconocido por texto y parcialmente controlado en `SAN_BAJANTES`.
-- `SAN_RAMAL` requiere control específico de la celda máxima.
+## Verificación del motor
 
-### Hunter ajustado agua potable
+Se verificó el motor compatible mediante detección de ejecutables `soffice`/`LibreOffice`. No se encontró uno disponible en el entorno. Por tanto:
 
-- Se conservó la tabla original, incluida la anomalía de 4 UA.
-- La simultaneidad de DSTF-03-04 p.7 permanece separada y no se multiplica automáticamente.
-
-### Presiones y velocidades
-
-- TUBERIAS_AF usa diámetro interior, Q en L/s y conversiones psi/m compatibles.
-- Los controles pendientes son consistentes cuando faltan datos.
-- El alcance real requiere presión disponible, presión mínima terminal, elevaciones, longitudes y diámetro interior verificadas.
-
-### Almacenamiento y bombeo
-
-- `AGUA_FRIA` contiene consumo y almacenamiento solo con valores parciales.
-- `BOMBEO` no presenta bomba comercial ni selección definitiva.
-- Faltan caudal de diseño, cotas, pérdidas críticas, presión disponible, presión terminal y eficiencia confirmada.
-
-## Discrepancias de tabla académica
-
-| Hoja/celda | Valor actual | Fuente | Página PDF | Efecto | Recomendación |
-|---|---|---|---|---|---|
-| `AGUA_FRIA!B3`, `TAB_AF` | UA privadas/públicas transcritas | DSTF-03-04 | p.6 | Referencia para inventario futura | Conservar hasta verificación; no mezclar con UD |
-| `TAB_AF!G4:H4` | 4 UA = 0.46 L/s | DSTF-03-04 | p.9 | Resultado no monótono | Confirmar errata |
-| `TAB_AF!P11/Q11` | Inodoro válvula 15 @ 20 psi | DSTF-03-04 | p.11 | Interpretación de presión superior | Confirmar si “@ 20” significa máximo/referencia o requisito compuesto |
-| `FUENTES`, `SAN_RAMAL` | Pendiente 2% vs 0.005 | DSTF-01 | pp.9 y 17 | Cambio relevante de Manning | Decisión del profesor antes de dimensionar |
-| `TAB_SAN!G5:G22` | Hunter sanitario limitado a 35 UD | DSTF-01 | p.13 | Bloqueo de acumulados mayores | Solicitar tabla complementaria autorizada |
-
-## Automatización
-
-El script abierto genera:
-
-- inventario de hojas y dimensiones;
-- conteo y listado de fórmulas;
-- detección de hojas referenciadas inexistentes;
-- detección de errores almacenados;
-- comprobación de variantes repetitivas por columna;
-- cobertura básica de validaciones;
-- casos independientes documentados;
-- copia QA cuando se solicita.
-
-Motor utilizado: no se ejecutó motor compatible de Excel. Resultado: auditoría estática + cálculo independiente Python. No se concluye cálculo aprobado.
+- no se ejecutaron fórmulas en un motor Excel;
+- no se afirma que una fórmula haya sido recalculada;
+- no se simularon resultados de LibreOffice o Excel.
 
 ## Condición final
 
-**El Excel puede recibir inventario real, siempre que se integren cantidades verificadas, pero no puede emitirse como memoria calculada aprobada hasta corregir o autorizar el control de Manning, los controles Hunter y completar las entradas hidráulicas.**
+El Excel puede recibir inventario real una vez verificado, pero no está autorizado para emitir una memoria hidráulica definitiva hasta resolver los controles Hunter indicados y completar datos de presión, elevaciones, diámetros interiores, longitudes y bombeo.
