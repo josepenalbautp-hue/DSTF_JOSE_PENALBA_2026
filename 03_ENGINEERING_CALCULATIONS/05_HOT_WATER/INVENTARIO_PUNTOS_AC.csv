@@ -1,0 +1,45 @@
+ID,Planta,Recinto,Artefacto,Cantidad,AF,AC,Recirculacion,UA_AC_unidad,UA_AC_total,Estado,Nota
+SH-2-B01,Segundo,B01,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B02,Segundo,B02,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B03,Segundo,B03,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B04,Segundo,B04,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B05,Segundo,B05,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B06,Segundo,B06,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B07,Segundo,B07,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B08,Segundo,B08,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B09,Segundo,B09,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B10,Segundo,B10,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B01,Tercero,B01,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B02,Tercero,B02,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B03,Tercero,B03,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B04,Tercero,B04,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B05,Tercero,B05,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B06,Tercero,B06,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B07,Tercero,B07,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B08,Tercero,B08,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B09,Tercero,B09,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B10,Tercero,B10,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+LV-2-B01,Segundo,B01,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B02,Segundo,B02,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B03,Segundo,B03,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B04,Segundo,B04,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B05,Segundo,B05,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B06,Segundo,B06,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B07,Segundo,B07,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B08,Segundo,B08,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B09,Segundo,B09,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B10,Segundo,B10,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B01,Tercero,B01,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B02,Tercero,B02,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B03,Tercero,B03,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B04,Tercero,B04,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B05,Tercero,B05,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B06,Tercero,B06,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B07,Tercero,B07,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B08,Tercero,B08,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B09,Tercero,B09,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B10,Tercero,B10,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+F-SINK-2P,Primer,Cocina,Fregador 2 pozas,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Auditoría CAD; confirmar si recibe ACS y su clasificación privada/publica
+F-LAVADERO,Primer,Cocina/servicio,Lavadero 1 poza,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,No asumir que el lavadero implica servicio de lavandería hotelera
+G-OVALIN,Planta baja,Baños públicos,Lavamanos ovalín,5,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Auditoría CAD; confirmar temperatura de servicio y conexión ACS
+F-OVALIN,Primer,Baños,Lavamanos ovalín,4,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Auditoría CAD; uso/clasificación y ACS por confirmar
