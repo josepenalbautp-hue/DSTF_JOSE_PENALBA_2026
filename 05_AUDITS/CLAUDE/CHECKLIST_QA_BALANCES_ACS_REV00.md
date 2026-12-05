@@ -12,7 +12,13 @@
 | Fuente académica | DSTF-03-04, pp.32–52 (la numeración del PDF coincide con las diapositivas impresas) y, donde se indica, pp.4–29 de agua potable |
 | Repositorio revisado | commit `89ac68c` (clon superficial) |
 | Memoria asociada | Cálculo ACS independiente del agua fría (DD-ACS-001) |
-| Próximo paso | Auditar el Excel solo tras una nueva instrucción y con CSV medido |
+| Próximo paso | Mantener QA preparatorio; el QA numérico requiere CSV medido y nueva instrucción |
+
+---
+
+## Nota de actualización posterior a la emisión del checklist — 2026-12-05
+
+Autodesk Assistant REV01 reportó consulta directa del handle `30F3`, con una sola entidad, y enumeró 10 instancias LAV-2 en Segundo y 10 en Tercero. Por tanto, la repetición de `30F3` en REV00 se trata como **error de transcripción resuelto en el informe REV01**, no como discrepancia abierta del inventario. Esta resolución no demuestra que `MCP_TEST.dwg` corresponda a los seis PDF REV02 ni valida la asignación de cada aparato a un recinto; esa comparación sigue pendiente. Ver `AUDIT_CAD_ACS_REV01.md`, `AUDIT_CAD_ACS_REV02.md` y `COMPARACION_DWG_REV02_REV01.md`.
 
 ---
 
@@ -104,8 +110,9 @@ Controles:
 - [ ] QA-CSV-13. `Material` y tipo de cobre coinciden con una columna de p.47 (acero galvanizado, latón o cobre, cobre tipo L, aislado).
 - [ ] QA-CSV-14. `Coef_HazenWilliams_C` toma el valor de p.25 para el material (cobre y latón 130; PVC y CPVC 150). Sin valores inventados.
 - [ ] QA-CSV-15. Aislamiento: p.47 distingue solo "aislado" y "sin aislamiento" y no da espesor. Registrar el espesor real si se conoce.
-- [ ] QA-CSV-16. Trazabilidad a DWG REV03_ACS (handle o capa) en cada registro. Se confirma que el DWG corresponde a la revisión arquitectónica REV02 (MCP_TEST no está reconciliado; DD-ACS-010).
-- [ ] QA-CSV-17. Puntos terminales del CSV cuadran con `INVENTARIO_PUNTOS_AC.csv` (45 líneas según `wc -l`). Las 20 duchas llevan la nota SUPUESTO A-ACS-002. El conteo de lavamanos de Segundo no se cambia hasta cerrar A-ACS-013 (handle `30F3` repetido).
+- [ ] QA-CSV-16. Trazabilidad a DWG REV03_ACS (handle o capa) en cada registro. Antes de usarlo, se debe resolver la puerta de base arquitectónica: `MCP_TEST.dwg` todavía no está reconciliado con los seis PDF REV02 (ver `AUDIT_CAD_ACS_REV02.md` §3 y `COMPARACION_DWG_REV02_REV01.md`).
+- [ ] QA-CSV-17. Puntos terminales del CSV cuadran con `INVENTARIO_PUNTOS_AC.csv` (44 registros de datos más encabezado). Las 20 duchas llevan la nota SUPUESTO A-ACS-002. El conteo preliminar reportado es 10 LAV-2 en Segundo y 10 en Tercero; la duplicación textual de `30F3` se resolvió en Autodesk REV01. No convertir esos conteos en asignación de recintos verificada hasta comparar los PDF REV02.
+- [ ] QA-CSV-18. Cada LAV-2 del inventario queda asociado a un baño/habitación específico usando evidencia de PDF REV02 y, si está disponible, handle CAD; no asignar recinto por proximidad a camas.
 
 ---
 
@@ -199,7 +206,7 @@ Valores registrados en ASSUMPTIONS_REGISTER (A-ACS-002B) y DESIGN_DECISIONS (DD-
 - [ ] QA-TEM-01. Escenario base: hotel para aseo humano, calentador 140–150 °F y servicio mínimo 130–140 °F (p.36; A-ACS-006).
 - [ ] QA-TEM-02. 180 °F (hotel con lavandería y cocina) no se adopta sin lavandería hotelera confirmada. Un equipo local que lo exija se estudia como booster local.
 - [ ] QA-TEM-03. Se define la base de temperatura de cada cálculo, porque aparecen tres: 160 °F de suministro doméstico (p.45), 140–150 °F de calentador del escenario base (p.36) y 140 °F de la tabla de pérdidas (p.47).
-- [ ] QA-TEM-04. Convención de TE y TS en Qc = M·Cp·(TE − TS): se define qué nodo es cada uno para que Qc resulte positiva (la lámina no lo aclara).
+- [ ] QA-TEM-04. La p.46 define TE como temperatura de entrada y TS como temperatura de salida, pero no identifica con precisión los nodos físicos/límites del circuito ACS a los que se refiere. Registrar los nodos, sentido del flujo y convención de signo para que Qc resulte positiva.
 - [ ] QA-TEM-05. Caída de temperatura del circuito ≤ 10 °F (p.49; A-ACS-007), verificada en cada circuito.
 - [ ] QA-TEM-06. (T calentador − caída del circuito) ≥ T mínima de servicio (130–140 °F) en el último consumo del lazo.
 
@@ -270,9 +277,9 @@ Son comprobaciones de la fuente, no resultados de proyecto. Las conversiones son
 |---|---|---|---|
 | F-01 | 34 | "32.7 gal (120 L)": 32.7 gal equivalen a 123.8 L, y 120 L a 31.7 gal. Las demás filas de la tabla son consistentes con 3.785 L/gal dentro del redondeo | Decidir qué unidad rige antes de usar la dotación (diferencia ≈ 3 %) |
 | F-02 | 35 | Cabecera "lts/seg calculado a 60 °C" con valores como 8 y 850; no pueden ser L/s | Bloqueo A-ACS-010 |
-| F-03 | 6 y 37 | Lavadoras de uso público. P.6: 8 lb → 3 / 2.25 / 2.25; 16 lb → 4 / 3 / 3. P.37: 8 lb → 3 / 3 / 3; 16 lb → 4 / 2.25 / 2.25 (total / fría / caliente). Los valores de agua caliente parecen intercambiados entre filas | No usar lavadoras públicas hasta aclarar (lavandería no verificada) |
+| F-03 | 6 y 37 | Lavadoras de uso público. P.6: 8 lb → 3 / 2.25 / 2.25; 16 lb → 4 / 3 / 3. P.37: 8 lb → 3 / 3 / 3; 16 lb → 4 / 2.25 / 2.25 (total / fría / caliente). Los valores de **agua fría y agua caliente** para las filas de 8 lb y 16 lb aparecen intercambiados entre ambas diapositivas; los totales no cambian. | No usar lavadoras públicas hasta aclarar (lavandería no verificada) |
 | F-04 | 46 | Qrec rotulado L/s, pero M/ρ da L/h | Aplicada la corrección con ÷3600 (DD-ACS-007) |
-| F-05 | 46 | TE y TS sin convención de signo ni de nodo | QA-TEM-04 |
+| F-05 | 46 | TE y TS se rotulan como temperaturas de entrada y salida, respectivamente, pero no se identifica el límite físico/nodos concretos del circuito ACS ni el sentido de referencia | QA-TEM-04 |
 | F-06 | 45, 36, 47 | Tres bases de temperatura: 160 °F, 140–150 °F y 140 °F | QA-TEM-03 |
 | F-07 | 48 | Equilibrio ≤ 2 % sin definir la referencia | QA-BAL-03 |
 | F-08 | 45 | Límite de 6 m para aplicaciones domésticas | No transferir a hotel |
@@ -289,7 +296,7 @@ Son comprobaciones de la fuente, no resultados de proyecto. Las conversiones son
 | A-ACS-010 | Unidades de p.35 | BLOQUEO | QA-CONS-03 |
 | A-ACS-011 | Topología de recirculación | PENDIENTE DE CAD | QA-BAL-05 |
 | A-ACS-012 | Ubicación de calentador y bomba | PENDIENTE | QA-CSV-07, QA-BOM-06 |
-| A-ACS-013 | Conteo LAV-2 de Segundo (handle `30F3` repetido) | DISCREPANCIA ABIERTA | QA-CSV-17 |
+| A-ACS-013 | Duplicación textual de `30F3` en el conteo LAV-2 de Segundo | RESUELTA EN AUDIT_CAD_ACS_REV01; asignación a recintos sigue pendiente | No bloquea el conteo preliminar; ver QA-CSV-18 para la reconciliación por recinto |
 
 ---
 
