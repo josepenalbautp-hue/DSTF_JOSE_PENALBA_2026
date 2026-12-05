@@ -18,6 +18,7 @@ Corte: 2026-12-05. "Autorizado por diseñador" no significa "verificado en CAD" 
 | A-ACS-011 | Topología de recirculación | Se definirá después del dibujo | PENDIENTE DE CAD | Longitudes y pérdidas | Planta, isométrico y tabla de tramos |
 | A-ACS-012 | Ubicación de calentador/bomba | No identificada | PENDIENTE | Impide cerrar circuito | Confirmar cuarto técnico/ubicación |
 | A-ACS-013 | Conteo LAV-2 del segundo piso en auditoría Autodesk | Autodesk REV01 reporta 10 handles únicos; 30F3 corresponde a una sola entidad y la repetición anterior fue un error de transcripción | RESUELTA EN INFORME AUTODESK REV01; NO EQUIVALE A RECONCILIACIÓN DWG–PDF | Evita sobreconteo del inventario preliminar | Evidencia reportada: AUDIT_CAD_ACS_REV01 §§1.4–1.5; la asignación recinto–habitación y la equivalencia MCP_TEST–PDF REV02 siguen pendientes |
+| A-ACS-014 | LAV-2 en baños de Ground y First | Handles 330D (Ground, baño accesible) y 302C (First, baño pequeño noroeste) | CANDIDATOS ACS; NO INCLUIDOS EN DEMANDA | Evita omitir puntos potenciales del inventario mientras se confirma su servicio | Añadidos en INVENTARIO_PUNTOS_AC.csv como CANDIDATO_NO_INCLUIDO; confirmar uso real, si requieren ACS y conexión de retorno antes de incorporarlos al balance |
 
 ## Gestión
 - Supuestos deben aparecer como tales en CAD, Excel e informe.
