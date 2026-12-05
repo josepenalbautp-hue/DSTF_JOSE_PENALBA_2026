@@ -91,3 +91,13 @@ El usuario reporta que Principal y Auxiliar 1 estarán temporalmente disponibles
 - No existe aún Excel activo de balances ni informe PDF final.
 
 No elevar el avance global del 30% por la incorporación de auditorías documentales. No inventar datos ni tratar topología conceptual como trazado CAD.
+
+## Addendum de auditoría CAD e inventario — 2026-12-05
+
+Se detectaron auditorías Claude previas que deben considerarse en la secuencia:
+- AUDIT_CLAUDE_REV02_CURRENT_DWG.md + INVENTARIO_ARTEFACTOS_REV02.csv: 71 registros y mapeo B01–B10 por planta; incluye 22 LAV-2 en todo el edificio (Ground 1, First 1, Second 10, Third 10). El informe se basa en DXF, no en lectura directa del DWG, y declara PDF First/Second/Third no contrastados visualmente en esa pasada.
+- AUDIT_CLAUDE_REV02_DXF0329.md + INVENTARIO_ARTEFACTOS_REV02_DXF0329.csv: informe anterior para DXF de las 03:29, 73 registros. Reporta superposición visual de seis PDF y concordancia de bloques 21/21 en Second y Third; no cubre DWG de las 11:23 ni REV02A.
+- Ambos informes atribuyen el mismo SHA DXF a40c12ab…5fb5 y tamaño 6,333,881 B, pero informan horas 03:29 y 20:29. La fecha/hora debe reconciliarse con Get-FileHash y Get-Item en la copia local.
+- Los PDFs montados en el entorno ChatGPT difieren en tamaño de los PDFs en GitHub. No deben mezclarse como si fueran la misma exportación.
+
+El inventario ACS se amplió a 46 registros, añadiendo Ground LAV-2 handle 330D y First LAV-2 handle 302C como candidatos excluidos. No se asigna demanda ni UA_AC a dichos puntos.
