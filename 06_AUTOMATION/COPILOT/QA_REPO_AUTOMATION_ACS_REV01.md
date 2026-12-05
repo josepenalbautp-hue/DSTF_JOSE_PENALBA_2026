@@ -76,3 +76,10 @@ El catálogo opcional debe incluir `ID_Nodo`. El programa imprime JSON y devuelv
 ## Archivos resultantes
 
 Los entregables de esta revisión son el presente informe, `validate_acs_csv.py` y `test_validate_acs_csv.py`. No se crearon archivos de datos de ingeniería.
+
+
+## Addendum de alcance — inventario actualizado después de QA Copilot
+
+La revisión original se ejecutó con 44 registros. Una auditoría de Claude REV02 identificó 2 bloques LAV-2 adicionales fuera de las 20 habitaciones: Ground handle 330D (baño accesible, uso público probable) y First handle 302C (baño pequeño, uso sin determinar). Ambos se añadieron al CSV ACS como CANDIDATO_NO_INCLUIDO, sin UA_AC ni inclusión en demanda.
+
+El CSV actualizado contiene 46 registros. La validación de Copilot y sus pruebas se ejecutaron antes de esta ampliación; el validador no impone un total fijo de filas, pero debe volverse a ejecutar en el workspace actualizado para registrar el nuevo resultado. No interpretar los dos candidatos como consumo ACS confirmado.
