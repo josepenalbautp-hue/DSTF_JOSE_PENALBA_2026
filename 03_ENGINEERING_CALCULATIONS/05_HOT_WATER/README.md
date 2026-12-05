@@ -9,3 +9,10 @@ Archivos base:
 - BALANCES_RECIRCULACION_REV00.xlsx: se creara cuando se definan datos de tramos y los inputs de diseno.
 
 No introducir demandas finales ni dimensionar bomba antes de cerrar el trazado CAD.
+
+
+## Estado REV01 del CSV CAD
+
+- \`CAD_SEGMENTS_AC_REV01.csv\`: plantilla de estructura con encabezado y **0 tramos medidos**.
+- \`CAD_SEGMENTS_AC_REV01_STATUS.md\`: explica el estado y los bloqueos.
+- No usar para pérdidas térmicas/hidráulicas hasta recibir registros medidos desde el DWG autorizado.
