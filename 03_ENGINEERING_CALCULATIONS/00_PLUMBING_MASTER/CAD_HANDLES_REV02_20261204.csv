@@ -1,0 +1,70 @@
+﻿ID auditoría,Planta,Recinto,Handle,Bloque,Tipo probable,X modelo,Y modelo,Capa,Estado inventario,Confianza,Verificación
+R002,Planta baja,G-SS-A,2EFC,INODORO-FLUX,Inodoro - Fluxómetro,69.16,33.73,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R002,Planta baja,G-SS-A,2F2B,INODORO-FLUX,Inodoro - Fluxómetro,69.16,34.68,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R002,Planta baja,G-SS-A,2F2C,INODORO-FLUX,Inodoro - Fluxómetro,69.16,35.63,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R003,Planta baja,G-SS-A,2F0D,LAVA-OVALIN,Lavamanos,72.01,34.98,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R003,Planta baja,G-SS-A,2F36,LAVA-OVALIN,Lavamanos,72.01,35.67,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R004,Planta baja,G-SS-B,2F4C,urinario,Urinal - Fluxómetro,71.51,33.58,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R004,Planta baja,G-SS-B,2F49,urinario,Urinal - Fluxómetro,71.51,34.18,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R005,Planta baja,G-SS-B,2F53,LAVA-OVALIN,Lavamanos,74.31,33.45,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R005,Planta baja,G-SS-B,2F4D,LAVA-OVALIN,Lavamanos,74.31,34.08,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R005,Planta baja,G-SS-B,2F52,LAVA-OVALIN,Lavamanos,74.31,34.72,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R006,Planta baja,G-CX,2F37,INODORO-FLUX,Inodoro fluxómetro (condicional),72.66,36.21,2,CONDICIONAL,Baja,Pendiente de contraste con DWG activo
+R006,Planta baja,G-CX,2F40,INODORO-FLUX,Inodoro fluxómetro (condicional),73.91,36.27,2,CONDICIONAL,Baja,Pendiente de contraste con DWG activo
+R007,Planta baja,G-ACC,331F,MINUSVALIDO,Inodoro accesible (descarga por confirmar),75.13,36.33,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R008,Planta baja,G-ACC,330D,LAV-2,Lavamanos,75.01,34.59,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R011,Primer piso,F-WC-A,302B,INO-1,Inodoro - Tanque,124.24,35.38,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R012,Primer piso,F-WC-A,302C,LAV-2,Lavamanos,122.79,36.1,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R013,Primer piso,F-SS-B,3080,INODORO-FLUX,Inodoro - Fluxómetro,126.69,32.63,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R013,Primer piso,F-SS-B,307F,INODORO-FLUX,Inodoro - Fluxómetro,126.69,33.53,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R013,Primer piso,F-SS-B,308F,INODORO-FLUX,Inodoro - Fluxómetro,126.69,34.73,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R013,Primer piso,F-SS-B,308E,INODORO-FLUX,Inodoro - Fluxómetro,126.69,35.83,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R014,Primer piso,F-SS-B,309A,LAVA-OVALIN,Lavamanos,128.29,34.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R014,Primer piso,F-SS-B,3099,LAVA-OVALIN,Lavamanos,128.99,34.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R014,Primer piso,F-SS-B,30A6,LAVA-OVALIN,Lavamanos,128.51,36.38,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R014,Primer piso,F-SS-B,30A5,LAVA-OVALIN,Lavamanos,129.21,36.42,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R015,Primer piso,F-SS-B,3098,urinario,Urinal/bidet por confirmar,128.82,34.43,2,CONDICIONAL,Baja,Pendiente de contraste con DWG activo
+R016,Primer piso,F-COC,304A,LAV 2P,Fregador,124.24,30.7,0.1,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R017,Primer piso,F-COC,2C83,LAVADERO,Fregador,124.39,30.88,0.1,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R020,Segundo piso,2-B01,30EA,INO-1,Inodoro - Tanque,175,32.13,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R021,Segundo piso,2-B01,30EB,LAV-2,Lavamanos,174.3,32.13,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R022,Segundo piso,2-B02,30F6,INO-1,Inodoro - Tanque,181.1,35.88,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R023,Segundo piso,2-B02,30F0,LAV-2,Lavamanos,179.77,36.46,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R024,Segundo piso,2-B03,30EF,INO-1,Inodoro - Tanque,181.1,32.65,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R025,Segundo piso,2-B03,30F3,LAV-2,Lavamanos,180.65,34.23,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R026,Segundo piso,2-B04,30AB,INO-1,Inodoro - Tanque,181.1,29.88,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R027,Segundo piso,2-B04,30AC,LAV-2,Lavamanos,181.1,29.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R028,Segundo piso,2-B05,30B0,INO-1,Inodoro - Tanque,181.25,29.88,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R029,Segundo piso,2-B05,30B1,LAV-2,Lavamanos,181.25,29.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R030,Segundo piso,2-B06,30BA,INO-1,Inodoro - Tanque,181.1,25.13,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R031,Segundo piso,2-B06,30BB,LAV-2,Lavamanos,181.1,25.68,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R032,Segundo piso,2-B07,30BF,INO-1,Inodoro - Tanque,181.25,25.08,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R033,Segundo piso,2-B07,30C0,LAV-2,Lavamanos,181.25,25.68,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R034,Segundo piso,2-B08,30CC,INO-1,Inodoro - Tanque,177.65,19.98,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R035,Segundo piso,2-B08,30CD,LAV-2,Lavamanos,177.65,21.83,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R036,Segundo piso,2-B08,30CE,urinario,Urinal/bidet por confirmar,177.65,20.98,2,CONDICIONAL,Baja,Pendiente de contraste con DWG activo
+R037,Segundo piso,2-B09,30DC,INO-1,Inodoro - Tanque,181.95,20.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R038,Segundo piso,2-B09,30DD,LAV-2,Lavamanos,181.95,21.18,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R039,Segundo piso,2-B10,30DF,INO-1,Inodoro - Tanque,182.1,20.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R040,Segundo piso,2-B10,3.00E+01,LAV-2,Lavamanos,182.1,21.18,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R043,Tercer piso,3-B01,35A4,INO-1,Inodoro - Tanque,217.59,32.13,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R044,Tercer piso,3-B01,35A5,LAV-2,Lavamanos,216.89,32.13,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R045,Tercer piso,3-B02,35B0,INO-1,Inodoro - Tanque,223.69,35.88,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R046,Tercer piso,3-B02,35AA,LAV-2,Lavamanos,222.36,36.46,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R047,Tercer piso,3-B03,35A9,INO-1,Inodoro - Tanque,223.69,32.65,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R048,Tercer piso,3-B03,35AD,LAV-2,Lavamanos,223.24,34.23,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R049,Tercer piso,3-B04,3565,INO-1,Inodoro - Tanque,223.69,29.88,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R050,Tercer piso,3-B04,3566,LAV-2,Lavamanos,223.69,29.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R051,Tercer piso,3-B05,356A,INO-1,Inodoro - Tanque,223.84,29.88,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R052,Tercer piso,3-B05,356B,LAV-2,Lavamanos,223.84,29.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R053,Tercer piso,3-B06,3574,INO-1,Inodoro - Tanque,223.69,25.13,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R054,Tercer piso,3-B06,3575,LAV-2,Lavamanos,223.69,25.68,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R055,Tercer piso,3-B07,3579,INO-1,Inodoro - Tanque,223.84,25.08,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R056,Tercer piso,3-B07,357A,LAV-2,Lavamanos,223.84,25.68,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R057,Tercer piso,3-B08,3586,INO-1,Inodoro - Tanque,220.24,19.98,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R058,Tercer piso,3-B08,3587,LAV-2,Lavamanos,220.24,21.83,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R059,Tercer piso,3-B08,3588,urinario,Urinal/bidet por confirmar,220.24,20.98,2,CONDICIONAL,Baja,Pendiente de contraste con DWG activo
+R060,Tercer piso,3-B09,3596,INO-1,Inodoro - Tanque,224.54,20.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R061,Tercer piso,3-B09,3597,LAV-2,Lavamanos,224.54,21.18,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R062,Tercer piso,3-B10,3599,INO-1,Inodoro - Tanque,224.69,20.28,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
+R063,Tercer piso,3-B10,359A,LAV-2,Lavamanos,224.69,21.18,2,CANDIDATO CONTABLE,Según CSV fuente,Pendiente de contraste con DWG activo
