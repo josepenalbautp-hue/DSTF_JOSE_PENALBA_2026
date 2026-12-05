@@ -2,7 +2,7 @@
 
 **Estado:** PLANTILLA DE ESTRUCTURA — SIN TRAMOS MEDIDOS  
 **Fecha:** 2026-12-05  
-**Archivo CSV:** \`03_ENGINEERING_CALCULATIONS/05_HOT_WATER/CAD_SEGMENTS_AC_REV01.csv\`
+**Archivo CSV:** `03_ENGINEERING_CALCULATIONS/05_HOT_WATER/CAD_SEGMENTS_AC_REV01.csv`
 
 Este archivo se creó para establecer el esquema de importación y permitir que Claude Auxiliar 3 prepare la lista de control de QA. Contiene únicamente el encabezado; tiene **0 registros de tramos**.
 
