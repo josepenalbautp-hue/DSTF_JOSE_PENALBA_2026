@@ -1,7 +1,7 @@
 # AUDIT_CAD_ACS_REV02 — AUTODESK ASSISTANT
 
 **Proyecto:** DSTF_JOSE_PENALBA_2026  
-**Archivo auditado reportado:** \`01_CAD/99_MCP_SANDBOX/MCP_TEST.dwg\`  
+**Archivo auditado reportado:** `01_CAD/99_MCP_SANDBOX/MCP_TEST.dwg`  
 **Fecha del informe recibido:** 2026-12-05  
 **Revisión:** REV02  
 **Elaborado originalmente por:** Autodesk Assistant  
@@ -38,8 +38,8 @@
 
 | Campo | Resultado reportado |
 |---|---|
-| Nombre | \`MCP_TEST.dwg\` |
-| Ruta | \`C:\\Users\\josep\\Downloads\\ELECTROMECÁNICA\\SEMESTRE 2 2026\\thermal and fluid design\\DSTF_JOSE_PENALBA_2026\\01_CAD\\99_MCP_SANDBOX\\MCP_TEST.dwg\` |
+| Nombre | `MCP_TEST.dwg` |
+| Ruta | `C:\\Users\\josep\\Downloads\\ELECTROMECÁNICA\\SEMESTRE 2 2026\\thermal and fluid design\\DSTF_JOSE_PENALBA_2026\\01_CAD\\99_MCP_SANDBOX\\MCP_TEST.dwg` |
 | Entidades | 9,124 |
 | Bloques definidos | 34 |
 | Capas | 23 |
@@ -51,10 +51,10 @@ El propio informe indica que la geometría llega aproximadamente a X≈300, Y≈
 
 | Variable | Valor reportado | Diagnóstico |
 |---|---|---|
-| \`MEASUREMENT\` / measurement | Imperial (0) | Conflicto con geometría métrica |
-| \`LUNITS\` / lengthUnit | Decimal | — |
-| \`INSUNITS\` / insertionScale | Inches (1) | Conflicto con geometría interpretada como metros |
-| \`LUPREC\` / lengthPrecision | 4 | — |
+| `MEASUREMENT` / measurement | Imperial (0) | Conflicto con geometría métrica |
+| `LUNITS` / lengthUnit | Decimal | — |
+| `INSUNITS` / insertionScale | Inches (1) | Conflicto con geometría interpretada como metros |
+| `LUPREC` / lengthPrecision | 4 | — |
 | Unidad angular | Decimal degrees | Correcta según informe |
 
 Dimensiones que Autodesk Assistant declara medidas:
@@ -67,9 +67,9 @@ Dimensiones que Autodesk Assistant declara medidas:
 | Espesor de muro | 0.2000 | 0.20 m |
 | Separación entre inodoros | ≈0.95 | ≈0.95 m |
 
-Autodesk Assistant concluye que 1 unidad de dibujo equivale a 1 m. Recomienda cambiar \`INSUNITS\` a 6 (Meters) únicamente en una copia de trabajo y sin escalar geometría.
+Autodesk Assistant concluye que 1 unidad de dibujo equivale a 1 m. Recomienda cambiar `INSUNITS` a 6 (Meters) únicamente en una copia de trabajo y sin escalar geometría.
 
-**Control obligatorio antes de insertar referencias externas:** crear copia independiente, registrar las variables iniciales, corregir INSUNITS solo en la copia y medir una dimensión conocida antes/después. El vano de 0.9000 debe conservarse en 0.9000. No ejecutar \`SCALE\` ni utilizar una opción que reescale objetos.
+**Control obligatorio antes de insertar referencias externas:** crear copia independiente, registrar las variables iniciales, corregir INSUNITS solo en la copia y medir una dimensión conocida antes/después. El vano de 0.9000 debe conservarse en 0.9000. No ejecutar `SCALE` ni utilizar una opción que reescale objetos.
 
 ### 2.3 Capas
 
@@ -77,39 +77,39 @@ El informe reporta 23 capas. Las capas de instalaciones y algunas capas arquitec
 
 | Capa | Color | Linetype | Lineweight | Estado |
 |---|---|---|---:|---|
-| \`0\` | 7 | Continuous | 0.25 mm | En uso |
-| \`Defpoints\` | 7 | Continuous | 0.25 mm | En uso |
-| \`5\` | 252 | Continuous | 0.25 mm | En uso |
-| \`0.1\` | 1 | Continuous | 0.25 mm | En uso |
-| \`0.2\` | 2 | Continuous | 0.25 mm | En uso |
-| \`0.25\` | 171 | Continuous | 0.25 mm | En uso |
-| \`0.5\` | 5 | Continuous | 0.25 mm | En uso |
-| \`1\` | 2 | Continuous | 0.25 mm | En uso |
-| \`2\` | 2 | Continuous | 0.25 mm | En uso |
-| \`4\` | 21 | Continuous | 0.25 mm | En uso |
-| \`DOOR WINDOW 1 100\` | RGB 102,102,102 | Continuous | 0.15 mm | En uso |
-| \`FURNITURE F 1 100\` | RGB 147,151,154 | Continuous | 0.13 mm | En uso |
-| \`WALL 1 100\` | 250 | Continuous | 0.30 mm | En uso |
-| \`TREE I 1 100\` | RGB 175,180,207 | Continuous | 0.09 mm | En uso |
-| \`SEGMENTED 1 100\` | 253 | Continuous | 0.35 mm | En uso |
-| \`HATCH F 1 100\` | RGB 201,201,201 | Continuous | 0.00 mm | En uso |
-| \`CUT 1 100\` | RGB 46,46,46 | ACAD_ISO12W100 | 0.05 mm | En uso |
-| \`01-Text 1 100\` | 250 | Continuous | 0.25 mm | En uso |
-| \`gas\` | 211 | GAS_LINE | 0.25 mm | Vacía |
-| \`agua caliente\` | 10 | ACAD_ISO12W100 | 0.25 mm | Vacía |
-| \`agua fría\` | 150 | TRAZO_Y_PUNTO | 0.25 mm | Vacía |
-| \`Layer1\` | 150 | GAS_LINE | 0.25 mm | Vacía |
-| \`SCI\` | 110 | SCILINE | 0.25 mm | Vacía |
+| `0` | 7 | Continuous | 0.25 mm | En uso |
+| `Defpoints` | 7 | Continuous | 0.25 mm | En uso |
+| `5` | 252 | Continuous | 0.25 mm | En uso |
+| `0.1` | 1 | Continuous | 0.25 mm | En uso |
+| `0.2` | 2 | Continuous | 0.25 mm | En uso |
+| `0.25` | 171 | Continuous | 0.25 mm | En uso |
+| `0.5` | 5 | Continuous | 0.25 mm | En uso |
+| `1` | 2 | Continuous | 0.25 mm | En uso |
+| `2` | 2 | Continuous | 0.25 mm | En uso |
+| `4` | 21 | Continuous | 0.25 mm | En uso |
+| `DOOR WINDOW 1 100` | RGB 102,102,102 | Continuous | 0.15 mm | En uso |
+| `FURNITURE F 1 100` | RGB 147,151,154 | Continuous | 0.13 mm | En uso |
+| `WALL 1 100` | 250 | Continuous | 0.30 mm | En uso |
+| `TREE I 1 100` | RGB 175,180,207 | Continuous | 0.09 mm | En uso |
+| `SEGMENTED 1 100` | 253 | Continuous | 0.35 mm | En uso |
+| `HATCH F 1 100` | RGB 201,201,201 | Continuous | 0.00 mm | En uso |
+| `CUT 1 100` | RGB 46,46,46 | ACAD_ISO12W100 | 0.05 mm | En uso |
+| `01-Text 1 100` | 250 | Continuous | 0.25 mm | En uso |
+| `gas` | 211 | GAS_LINE | 0.25 mm | Vacía |
+| `agua caliente` | 10 | ACAD_ISO12W100 | 0.25 mm | Vacía |
+| `agua fría` | 150 | TRAZO_Y_PUNTO | 0.25 mm | Vacía |
+| `Layer1` | 150 | GAS_LINE | 0.25 mm | Vacía |
+| `SCI` | 110 | SCILINE | 0.25 mm | Vacía |
 
 Capas ACS que el informe indica que todavía no existen en el archivo activo:
 
-- \`ACS-RETORNO\`
-- \`ACS-DUCHAS-SUPUESTO\`
-- \`ACS-EQUIPOS\`
-- \`ACS-VALVULAS\`
-- \`ACS-ANOTACIONES\`
+- `ACS-RETORNO`
+- `ACS-DUCHAS-SUPUESTO`
+- `ACS-EQUIPOS`
+- `ACS-VALVULAS`
+- `ACS-ANOTACIONES`
 
-**Criterio de proyecto:** no reutilizar \`agua fría\` para retorno de ACS. La capa \`agua caliente\` existente requiere revisión gráfica de linetype y ploteo antes de adoptarse.
+**Criterio de proyecto:** no reutilizar `agua fría` para retorno de ACS. La capa `agua caliente` existente requiere revisión gráfica de linetype y ploteo antes de adoptarse.
 
 ### 2.4 Conteo y handles LAV-2
 
@@ -210,7 +210,7 @@ Opciones que el informe deja al proyectista:
 **Estado: BLOQUEADAS.**
 
 No se ha creado:
-- \`01_CAD/REV03_ACS/DSTF_JOSE_PENALBA_REV03_ACS.dwg\`
+- `01_CAD/REV03_ACS/DSTF_JOSE_PENALBA_REV03_ACS.dwg`
 - PDF de plantas ACS.
 - CSV con segmentos de tubería medidos.
 - Geometría de suministro y retorno.
