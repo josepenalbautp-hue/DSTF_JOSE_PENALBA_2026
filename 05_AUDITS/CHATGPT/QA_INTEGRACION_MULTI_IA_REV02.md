@@ -35,10 +35,10 @@ Verificación directa del contenido CSV:
 |---|---:|---|
 | Duchas asumidas | 20 | SUPUESTO_AUTORIZADO_NO_CAD |
 | Lavamanos de habitaciones | 20 | PRELIMINAR_USO_PRIVADO_INFERIDO |
-| Candidatos adicionales | 4 | CANDIDATO_NO_INCLUIDO |
-| **Total** | **44** | IDs únicos; sin duplicados |
+| Candidatos adicionales | 6 | CANDIDATO_NO_INCLUIDO |
+| **Total** | **46** | IDs únicos; sin duplicados |
 
-Las duchas se distribuyen 10 en Segundo y 10 en Tercero, con A-ACS-002 y sin UA_AC de curso. Los 20 lavamanos privados siguen siendo un conteo preliminar, con uso privado inferido, no un inventario totalmente reconciliado contra los PDF.
+Las duchas se distribuyen 10 en Segundo y 10 en Tercero, con A-ACS-002 y sin UA_AC de curso. Los 20 lavamanos privados siguen siendo un conteo preliminar, con uso privado inferido. Se añadieron dos candidatos adicionales LAV-2: Ground handle 330D (baño accesible, público probable) y First handle 302C (baño pequeño, uso sin determinar). Permanecen excluidos de la demanda hasta confirmar si requieren ACS y retorno.
 
 ### 2.2 CSV de segmentos
 
@@ -131,7 +131,7 @@ Estas mejoras no cambian el resultado de hoy porque no hay segmentos. Antes de u
 |---|---|
 | Documentación y estructura de proyecto | Completada |
 | Auditoría documental ACS | Completada a nivel preliminar |
-| Inventario preliminar | 44 registros; 20 duchas como supuesto |
+| Inventario preliminar | 46 registros; 20 duchas como supuesto, 20 lavamanos de habitación y 6 candidatos excluidos |
 | Auditoría de topología | Conceptual; sin decisión final |
 | Reconciliación DWG–PDF REV02 | Pendiente |
 | Decisión de base CAD para REV03 | Pendiente |
@@ -145,8 +145,37 @@ Estas mejoras no cambian el resultado de hoy porque no hay segmentos. Antes de u
 
 ## 7. Siguiente secuencia
 
-1. Claude Auxiliar 1: validar la asignación de cada LAV-2 a habitación/baño usando los PDF REV02; documentar diferencias Second/Third y el bloque anónimo sin inferir su función.
+1. Claude Auxiliar 1: contrastar el mapeo B01–B10 y los handles del inventario Claude contra los seis PDF exactos de GitHub y aclarar si el DXF de SHA a40c12ab…5fb5 corresponde al DWG/REV02A vigente. No volver a inventariar como nuevos los 20 LAV-2 de habitaciones.
 2. Claude Principal: cerrar especificación gráfica de ACS y lista de QA de ploteo.
 3. Autodesk Assistant/operador CAD: resolver la correspondencia DWG–PDF y decisión formal A/B/C; luego copia REV03_ACS, dibujo de suministro/retorno, PDFs por planta e isométrico.
 4. Copilot: ampliar el validador de segmentos con controles de cotas y conectividad antes de recibir datos medidos.
 5. ChatGPT: construir el Excel activo y la memoria de cálculo cuando exista un CSV medido con trazabilidad y estén decididas las entradas de diseño.
+
+## Addendum REV02 — inventarios Claude y control de versiones CAD/PDF
+
+### Inventarios sanitarios Claude existentes
+
+Se encontraron dos inventarios sanitarios más amplios en 05_AUDITS/CLAUDE/:
+
+| Archivo | Registros | Alcance / limitación |
+|---|---:|---|
+| INVENTARIO_ARTEFACTOS_REV02.csv | 71 | Inventario asociado al DXF REV02 posterior; reporta 22 LAV-2: Ground 1 (330D), First 1 (302C), Second 10 y Third 10. |
+| INVENTARIO_ARTEFACTOS_REV02_DXF0329.csv | 73 | Inventario anterior asociado expresamente al DXF de las 03:29; 64 contables + 5 condicionales en plantas, más filas de secciones/no verificables. |
+
+El informe AUDIT_CLAUDE_REV02_CURRENT_DWG.md mapea 10 baños B01–B10 por piso y asocia un LAV-2 a cada baño. Para Third, indica que la posición se obtuvo por el desplazamiento relativo Δx=42.59 y se verificó bloque a bloque. Sin embargo, los PDF First/Second/Third no fueron contrastados visualmente en esa pasada; además, el propio informe declara que el DWG no pudo interpretarse y que todos los conteos proceden del DXF.
+
+El informe AUDIT_CLAUDE_REV02_DXF0329.md describe un procedimiento más fuerte para la versión DXF temprana: superposición de handles y transformación PDF↔DXF en los seis planos, con residuo reportado ≤0.3 pt, y conteos visuales 21/21 bloques en Second y 21/21 en Third. Ese informe limita expresamente sus conclusiones al DXF de las 03:29 y a un DWG de las 09:56; no cubre el DWG local de las 11:23:57 ni la REV02A declarada.
+
+### Cronología DXF y consistencia de hashes
+
+Ambos informes asignan al DXF el mismo SHA-256 a40c12ab…5fb5 y tamaño 6,333,881 B, pero uno informa 03:29:16 y el otro 20:29:16 como hora de guardado. El contenido puede ser idéntico si ambos hashes están bien calculados, pero las marcas de tiempo reportadas no están reconciliadas. No usar esas horas como prueba de cuál exportación refleja el DWG de las 11:23.
+
+### Conjunto PDF
+
+Los seis PDF en GitHub tienen los tamaños informados por el inventario Claude (por ejemplo, Basement 253,489 B y Second 283,257 B). Los seis PDF montados en el entorno de esta conversación tienen otros tamaños (Basement 278,707 B y Second 308,463 B, entre otros), así que no son byte-idénticos a las copias de GitHub. No mezclar geometría, hashes o capturas de ambos conjuntos. Antes de cerrar la comparación, calcular SHA-256 de los archivos locales y registrar explícitamente cuál conjunto se autoriza como REV02 de referencia.
+
+### Ampliación del inventario ACS
+
+La matriz INVENTARIO_PUNTOS_AC.csv ahora contiene 46 registros: 20 duchas asumidas, 20 lavamanos de habitaciones preliminares y 6 candidatos excluidos. Se añadieron los LAV-2 330D (Ground) y 302C (First), que aparecen en el inventario sanitario Claude pero no figuraban entre los candidatos ACS anteriores. Ninguno se incorpora a la demanda hasta confirmar uso y requisito de ACS. No se asignaron UA_AC, caudales ni recirculación a estos dos puntos.
+
+El informe Copilot REV01 y las pruebas reportadas se ejecutaron antes de esta ampliación. El validador no impone un total fijo de registros, pero se debe volver a ejecutar con el CSV de 46 filas y guardar la nueva salida.
