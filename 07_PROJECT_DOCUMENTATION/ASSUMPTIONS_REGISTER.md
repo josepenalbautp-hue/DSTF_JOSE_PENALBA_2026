@@ -17,7 +17,7 @@ Corte: 2026-12-05. "Autorizado por diseñador" no significa "verificado en CAD" 
 | A-ACS-010 | Tabla de demanda p.35 | No se usan cifras como caudales todavía | BLOQUEO POR UNIDADES | Demanda por artefacto | Cabecera dice L/s a 60 °C; aclarar significado y periodo |
 | A-ACS-011 | Topología de recirculación | Se definirá después del dibujo | PENDIENTE DE CAD | Longitudes y pérdidas | Planta, isométrico y tabla de tramos |
 | A-ACS-012 | Ubicación de calentador/bomba | No identificada | PENDIENTE | Impide cerrar circuito | Confirmar cuarto técnico/ubicación |
-| A-ACS-013 | Conteo LAV-2 del segundo piso en auditoría Autodesk | La lista contiene 10 handles únicos porque 30F3 se repite; el informe afirma 11 | DISCREPANCIA ABIERTA | Evita sobreconteo del inventario | Verificación dirigida con MCP/AutoCAD; no cambiar conteo hasta resolver |
+| A-ACS-013 | Conteo LAV-2 del segundo piso en auditoría Autodesk | Autodesk REV01 reporta 10 handles únicos; 30F3 corresponde a una sola entidad y la repetición anterior fue un error de transcripción | RESUELTA EN INFORME AUTODESK REV01; NO EQUIVALE A RECONCILIACIÓN DWG–PDF | Evita sobreconteo del inventario preliminar | Evidencia reportada: AUDIT_CAD_ACS_REV01 §§1.4–1.5; la asignación recinto–habitación y la equivalencia MCP_TEST–PDF REV02 siguen pendientes |
 
 ## Gestión
 - Supuestos deben aparecer como tales en CAD, Excel e informe.
