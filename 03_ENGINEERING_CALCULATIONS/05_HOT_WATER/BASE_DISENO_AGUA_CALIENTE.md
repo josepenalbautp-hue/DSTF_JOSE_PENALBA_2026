@@ -19,7 +19,7 @@ El edificio se modela funcionalmente como hotel por decision del disenador. Se a
 - p.49: La seleccion de bomba considera caida de temperatura maxima de 10 °F y compensa unicamente la perdida de carga del circuito de retorno.
 
 ## Valor preliminar verificable
-20 lavamanos privados de habitaciones * 0.75 = 15 unidades de ACS, solo si se confirma que los 20 son de uso privado. Las 20 duchas quedan incluidas en el inventario por decision del disenador, pero sin unidades ACS asignadas hasta recibir criterio porque p.37 no contiene fila ducha.
+18 LAV-2 asociados a habitaciones * 0.75 = 13.5 UA_AC, subtotal condicional a confirmar que esos 18 sean de uso privado. Los dos LAV-2 de B08 (handles 30CD y 3587) abren a vestíbulo y se reclasifican como candidatos excluidos del subtotal privado. Las 20 duchas se mantienen por decisión del diseñador, pero son supuestos sin bloque CAD; los dos B08 no tienen zona húmeda visible y no reciben coordenada de ducha. No se asignan unidades UA_AC a duchas porque p.37 no contiene una fila explícita.
 
 ## Puerta CAD antes del dimensionamiento final
 Dibujar suministro y retorno en copia de trabajo. Obtener longitud real, cotas, accesorios, nodos, ramales, montantes, ubicacion de calentador/bomba, material y aislamiento. No seleccionar diametros, bomba o capacidad final sin esos datos.
