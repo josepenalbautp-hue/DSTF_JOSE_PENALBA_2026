@@ -43,3 +43,5 @@ F-SINK-2P,Primer,Cocina,Fregador 2 pozas,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO
 F-LAVADERO,Primer,Cocina/servicio,Lavadero 1 poza,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,No asumir que el lavadero implica servicio de lavandería hotelera
 G-OVALIN,Planta baja,Baños públicos,Lavamanos ovalín,5,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Auditoría CAD; confirmar temperatura de servicio y conexión ACS
 F-OVALIN,Primer,Baños,Lavamanos ovalín,4,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Auditoría CAD; uso/clasificación y ACS por confirmar
+G-LAV2-330D,Planta baja,Baño accesible (público probable),Lavamanos rectangular LAV-2,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Handle CAD 330D; candidato ACS en baño accesible; uso público probable sin rótulo y conexión ACS/retorno no confirmada; DXF de auditoría no reconciliado con DWG vigente
+F-LAV2-302C,Primer,Baño pequeño noroeste (uso no determinado),Lavamanos rectangular LAV-2,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Handle CAD 302C; candidato ACS en baño sin uso rotulado; conexión ACS/retorno no confirmada; DXF de auditoría no reconciliado con DWG vigente
