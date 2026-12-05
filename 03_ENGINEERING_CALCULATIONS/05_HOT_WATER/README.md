@@ -16,3 +16,8 @@ No introducir demandas finales ni dimensionar bomba antes de cerrar el trazado C
 - \`CAD_SEGMENTS_AC_REV01.csv\`: plantilla de estructura con encabezado y **0 tramos medidos**.
 - \`CAD_SEGMENTS_AC_REV01_STATUS.md\`: explica el estado y los bloqueos.
 - No usar para pérdidas térmicas/hidráulicas hasta recibir registros medidos desde el DWG autorizado.
+
+
+## Inventario de puntos ACS — actualización REV01
+
+El inventario contiene ahora **46 registros**: 20 duchas asumidas A-ACS-002, 20 lavamanos de habitaciones preliminares y 6 registros candidatos excluidos (2 fregaderos/lavadero, 2 grupos de ovalines y 2 LAV-2 adicionales: Ground handle 330D y First handle 302C). Los candidatos no se incluyen en la demanda ACS hasta confirmar uso, necesidad de agua caliente y conexión al retorno.
