@@ -101,3 +101,22 @@ Se detectaron auditorías Claude previas que deben considerarse en la secuencia:
 - Los PDFs montados en el entorno ChatGPT difieren en tamaño de los PDFs en GitHub. No deben mezclarse como si fueran la misma exportación.
 
 El inventario ACS se amplió a 46 registros, añadiendo Ground LAV-2 handle 330D y First LAV-2 handle 302C como candidatos excluidos. No se asigna demanda ni UA_AC a dichos puntos.
+
+## Addendum de ejecución CAD-01 — 2026-12-05
+
+La fase de auditorías generales se considera suficientemente madura para iniciar producción CAD controlada. Las órdenes iniciales quedan subordinadas a estos dos documentos operativos:
+
+- 01_EJECUCION_CAD_ACS_REV03_STAGE1.md — pasos de CAD-01A a CAD-01E, entregables y criterios de aceptación.
+- 02_PROMPTS_EJECUCION_MULTI_IA_REV03.md — prompts individuales y secuencia de trabajo para Autodesk MCP, Claude Principal/Auxiliares 1–3, Gemini, Grok, Copilot y ChatGPT.
+
+Cambios integrados en el registro del proyecto:
+- Inventario ACS permanece en 46 registros.
+- 20 duchas A-ACS-002 se mantienen como supuestos autorizados; B08 de Second y Third no tiene zona húmeda visible y no recibe coordenada física inventada.
+- LAV-2 B08 (handles 30CD y 3587) se reclasifican como candidatos excluidos del subtotal privado.
+- 18 LAV-2 ligados a recintos de habitación mantienen uso privado inferido; subtotal condicional = 13.5 UA_AC.
+- Se creó ACS_TERMINAL_COORDS_REV00.csv como plantilla vacía para coordenadas leídas directamente del DWG.
+- CAD_SEGMENTS_AC_REV01.csv sigue con 0 tramos medidos; no hay todavía red ACS trazada ni balances reales.
+
+Issue de seguimiento: https://github.com/josepenalbautp-hue/DSTF_JOSE_PENALBA_2026/issues/1
+
+**Estado de ejecución:** órdenes y controles publicados; CAD-01A/B/C pendientes de operación real en AutoCAD/MCP. No afirmar que REV03 está dibujado ni aumentar el porcentaje global DSTF hasta recibir DWG, mediciones y QA aceptados.
