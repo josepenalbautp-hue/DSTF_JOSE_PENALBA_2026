@@ -11,7 +11,7 @@ Repositorio: https://github.com/josepenalbautp-hue/DSTF_JOSE_PENALBA_2026
 | Claude Auxiliar 1 | Inventario y diferencias entre Segundo/Tercero | `CLAUDE/ORDEN_CLAUDE_AUX1_INVENTARIO_REV01.md` | `CLAUDE/AUDIT_CLAUDE_INVENTORY_REV01.md` |
 | Claude Auxiliar 2 | Topología conceptual y alternativas de equipos | `CLAUDE/ORDEN_CLAUDE_AUX2_TOPOLOGIA_REV01.md` | `CLAUDE/AUDIT_CLAUDE_TOPOLOGY_REV01.md` |
 | Claude Auxiliar 3 | Preparar QA independiente y esperar segmentos CAD | `CLAUDE/ORDEN_CLAUDE_AUX3_QA_BALANCES_REV00.md` | `CLAUDE/CHECKLIST_QA_BALANCES_ACS_REV00.md` |
-| Gemini | Extracción literal DSTF-03-04 pp.32–52 | `GEMINI/ORDEN_GEMINI_DSTF0304_ACS_REV01.md` | `GEMINI/AUDIT_GEMINI_DSTF0304_ACS_REV01.md` |
+| Gemini | Extracción literal DSTF-03-04 pp.32–52 | `GEMINI/ORDEN_GEMINI_DSTF0304_ACS_REV01.md` | `GEMINI/auditor_a_literal_dstf_03_04_p_ginas_32_52.md` |
 | Grok | QA de supuestos, WSFU y ecuaciones | `GROK/ORDEN_GROK_QA_ACS_REV01.md` | `GROK/REVIEW_GROK_ACS_REV01.md` |
 | Copilot | QA de repositorio/CSV y automatización | `../06_AUTOMATION/COPILOT/ORDEN_COPILOT_QA_REPO_ACS_REV01.md` | `../06_AUTOMATION/COPILOT/QA_REPO_AUTOMATION_ACS_REV01.md` |
 | ChatGPT | Integración, Excel activo e informe PDF cuando existan datos CAD medidos | `CHATGPT/PLAN_INTEGRACION_EXCEL_PDF_ACS_REV01.md` | Excel y memoria final, condicionados a CSV/planos validados |
@@ -35,16 +35,24 @@ No hacer commits/push simultáneos desde varios agentes. Revisar los cambios y c
 9. Las salidas de IA son auditorías; las decisiones se consolidan después de revisión del proyectista.
 
 
-## Estado de las entregas recibidas — 2026-12-05
+## Estado de las entregas — verificación GitHub, 2026-12-05
 
-| Agente | Estado actual |
+| Agente | Estado en `main` |
 |---|---|
-| Autodesk Assistant | `AUDIT_CAD_ACS_REV02.md` y `COMPARACION_DWG_REV02_REV01.md` ya están registrados. La comparación PDF sigue incompleta; no hay DWG REV03 ni CSV medido. |
-| Gemini | El usuario descargó el informe en su equipo. El archivo fuente todavía no fue importado a este repositorio; se requiere recibir el archivo para incorporarlo sin reconstruirlo desde un resumen. |
-| Grok | El usuario descargó `REVIEW_GROK_ACS_REV01.md` en su equipo. El archivo fuente todavía no fue importado a este repositorio; se requiere recibir el archivo para incorporarlo sin reconstruirlo desde un resumen. |
-| Claude Auxiliar 3 | Puede preparar checklist QA ahora usando `CAD_SEGMENTS_AC_REV01.csv` (plantilla de encabezado con 0 tramos). La auditoría numérica permanece bloqueada hasta recibir mediciones reales. |
-| Claude Principal y Auxiliares 1–2 | Según el usuario, temporalmente indisponibles hasta las 10:30 a. m. |
-| Copilot | Su auditoría del repositorio/CSV es independiente y puede ejecutarse ahora. |
-| ChatGPT | Integración final y Excel/PDF definitivos pendientes de CAD medido y auditorías fuente. |
+| Autodesk Assistant | Se registraron `AUDIT_CAD_ACS_REV02.md` y `COMPARACION_DWG_REV02_REV01.md` a partir del contenido de chat entregado por el proyectista. Son transcripciones normalizadas, no archivos escritos por Autodesk Assistant. Fase PDF–DWG incompleta; no hay DWG REV03, planos ACS ni CSV medido. |
+| Claude Principal | Informe `AUDIT_CLAUDE_CAD_GRAPHICS_REV01.md` todavía no está en `main`. El usuario reporta indisponibilidad temporal hasta las 4:10 p. m. |
+| Claude Auxiliar 1 | `AUDIT_CLAUDE_INVENTORY_REV01.md` todavía no está en `main`. El usuario reporta indisponibilidad temporal hasta las 4:10 p. m. Su comparación por recinto es el pendiente de inventario más importante. |
+| Claude Auxiliar 2 | `AUDIT_CLAUDE_TOPOLOGY_REV01.md` está en `main`. Es conceptual/preliminar; trabaja sobre DXF y PDF, declara discrepancias de hash en los DXF y no demuestra equivalencia del DWG MCP_TEST con REV02. No selecciona equipo ni autoriza trazado definitivo. |
+| Claude Auxiliar 3 | `CHECKLIST_QA_BALANCES_ACS_REV00.md` está en `main` (23,398 bytes; 320 líneas con salto final). Es QA preparatorio, no balance numérico. También existe un informe separado de extracción DSTF-02 sobre ventilación sanitaria; no es un entregable ACS. |
+| Gemini | `GEMINI/auditor_a_literal_dstf_03_04_p_ginas_32_52.md` está en `main` (31,829 bytes). Auditoría de fuente de curso; la sección externa debe mantenerse diferenciada del contenido literal. |
+| Grok | `GROK/REVIEW_GROK_ACS_REV01.md` está en `main` (12,570 bytes). Revisión conceptual; declara expresamente que no es certificación normativa. |
+| Copilot | Informe, `validate_acs_csv.py` y `test_validate_acs_csv.py` están en `main`. Copilot reporta 6/6 pruebas sintéticas y validación real PENDIENTE, 0 errores y 2 advertencias por CSV vacíos. ChatGPT revisó el código y anotó mejoras pendientes de conectividad y control de cotas. |
+| ChatGPT | QA de integración documental y corrección de estados inconsistentes en curso. El Excel de balances y PDF final permanecen condicionados a datos CAD medidos y decisiones de diseño. |
 
-Los informes locales de Gemini y Grok no deben marcarse como importados hasta recibir sus archivos originales y verificar su contenido.
+### Estado CAD y datos
+
+- `INVENTARIO_PUNTOS_AC.csv`: 44 registros de datos; 20 duchas como supuesto A-ACS-002, 20 lavamanos preliminares, 4 candidatos; IDs únicos.
+- `CAD_SEGMENTS_AC_REV00.csv` y `CAD_SEGMENTS_AC_REV01.csv`: solo encabezados, 0 tramos.
+- `01_CAD/REV03_ACS/` y `02_EXPORTACIONES/PDF/REV03_ACS/`: solo `.gitkeep`.
+- `BALANCES_RECIRCULACION_REV00.xlsx` y `INFORME_RECIRCULACION_ACS_REV00.pdf`: no creados.
+- La duplicación textual de `30F3` quedó resuelta como error de transcripción en Autodesk REV01. Esto no cierra la comparación DWG–PDF ni el mapeo recinto–habitación.
