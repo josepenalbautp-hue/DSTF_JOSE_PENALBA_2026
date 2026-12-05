@@ -164,3 +164,28 @@ No afirmar equivalencia DWG–REV02 hasta comparar distribución, ejes, cotas, r
 | Excel activo e informe final PDF | No generados |
 
 **Conclusión de control:** no aumentar el avance global del proyecto ni declarar completado el paquete ACS. La próxima puerta de control es comparar los PDF REV02 con el DWG activo, conservar evidencia y decidir formalmente la base CAD de REV03_ACS.
+
+
+## 10. Anexo — coordenadas de duchas propuestas por Autodesk Assistant
+
+**Estado:** estimaciones no verificadas. Autodesk Assistant indicó que las posiciones se estimaron por proximidad a bloques de camas. No se compararon con los PDF REV02; por lo tanto, no utilizar como coordenadas de inserción ni como geometría medida.
+
+### Segundo piso — propuestas
+
+| Referencia de habitación | Handle cama reportado | X cama | Y cama | X ducha propuesta | Y ducha propuesta |
+|---|---|---:|---:|---:|---:|
+| H-2-01 | 2E1D | 177.78 | 27.55 | ≈177.5 | ≈23.5 |
+| H-2-02 | 30AF | 184.62 | 27.55 | ≈184.5 | ≈23.5 |
+| H-2-03 | 30BE | 184.63 | 27.40 | ≈184.5 | ≈23.5 |
+| H-2-04 | 2E1E | 172.68 | 36.00 | ≈172.5 | ≈32.5 |
+| H-2-05 | 30EE | 177.80 | 36.29 | ≈177.5 | ≈32.5 |
+| H-2-06 | 30F7 | 181.25 | 34.93 | ≈181.0 | ≈32.5 |
+| H-2-07 | 2E1C | 183.45 | 20.24 | ≈183.0 | ≈23.5 |
+| H-2-08 | 30CB | 177.80 | 20.58 | ≈177.5 | ≈23.5 |
+| H-2-09 | 30AB / 30B0 | 181.10 | 29.88 | ≈181.0 | ≈27.5 |
+| H-2-10 | 30BA / 30BF | 181.10 | 25.13 | ≈181.0 | ≈27.5 |
+
+### Tercer piso
+
+No se proporcionó una tabla equivalente de coordenadas propuestas para las duchas del tercer piso en el informe REV01 compartido. No extrapolar automáticamente las coordenadas de Segundo a Tercero.
+
