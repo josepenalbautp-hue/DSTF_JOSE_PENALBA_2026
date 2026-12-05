@@ -6,7 +6,7 @@ SH-2-B04,Segundo,B04,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decis
 SH-2-B05,Segundo,B05,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-2-B06,Segundo,B06,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-2-B07,Segundo,B07,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
-SH-2-B08,Segundo,B08,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-2-B08,Segundo,B08,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,A-ACS-002 se mantiene como supuesto; B08 sin zona húmeda visible en PDF; no asignar coordenada física de ducha
 SH-2-B09,Segundo,B09,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-2-B10,Segundo,B10,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-3-B01,Tercero,B01,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
@@ -16,7 +16,7 @@ SH-3-B04,Tercero,B04,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decis
 SH-3-B05,Tercero,B05,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-3-B06,Tercero,B06,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-3-B07,Tercero,B07,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
-SH-3-B08,Tercero,B08,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
+SH-3-B08,Tercero,B08,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,A-ACS-002 se mantiene como supuesto; B08 sin zona húmeda visible en PDF; no asignar coordenada física de ducha
 SH-3-B09,Tercero,B09,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 SH-3-B10,Tercero,B10,Ducha asumida,1,SI,SI,SI,,,SUPUESTO_AUTORIZADO_NO_CAD,Decision diseñador A-ACS-002; no hay bloque de ducha verificado
 LV-2-B01,Segundo,B01,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
@@ -26,7 +26,7 @@ LV-2-B04,Segundo,B04,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_US
 LV-2-B05,Segundo,B05,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-2-B06,Segundo,B06,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-2-B07,Segundo,B07,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
-LV-2-B08,Segundo,B08,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-2-B08,Segundo,B08,LAV-2 en baño B08 con acceso a vestíbulo,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_USO_NO_PRIVADO_NO_CONFIRMADO,Handle 30CD; B08 abre al vestíbulo y no se asocia a habitación; excluir de subtotal privado UA_AC hasta confirmar uso y servicio
 LV-2-B09,Segundo,B09,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-2-B10,Segundo,B10,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-3-B01,Tercero,B01,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
@@ -36,7 +36,7 @@ LV-3-B04,Tercero,B04,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_US
 LV-3-B05,Tercero,B05,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-3-B06,Tercero,B06,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-3-B07,Tercero,B07,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
-LV-3-B08,Tercero,B08,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
+LV-3-B08,Tercero,B08,LAV-2 en baño B08 con acceso a vestíbulo,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_USO_NO_PRIVADO_NO_CONFIRMADO,Handle 3587; B08 abre al vestíbulo y no se asocia a habitación; excluir de subtotal privado UA_AC hasta confirmar uso y servicio
 LV-3-B09,Tercero,B09,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 LV-3-B10,Tercero,B10,Lavamanos privado,1,SI,SI,CANDIDATO,0.75,0.75,PRELIMINAR_USO_PRIVADO_INFERIDO,DSTF-03-04 p.37; confirmar uso privado y conexión a retorno
 F-SINK-2P,Primer,Cocina,Fregador 2 pozas,1,SI,PENDIENTE,PENDIENTE,,,CANDIDATO_NO_INCLUIDO,Auditoría CAD; confirmar si recibe ACS y su clasificación privada/publica
