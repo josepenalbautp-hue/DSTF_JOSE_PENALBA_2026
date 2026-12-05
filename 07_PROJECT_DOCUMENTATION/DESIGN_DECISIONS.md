@@ -15,3 +15,5 @@
 
 
 | DD-ACS-011 | 2026-12-05 | Registrar los LAV-2 de Ground (330D) y First (302C) como candidatos ACS excluidos, no como demanda incluida | Auditoría Claude REV02 identifica 22 LAV-2 en el edificio: 20 en baños de habitaciones y 2 adicionales; el uso de los dos adicionales no está confirmado | Aprobada como clasificación de inventario solamente; no asignar UA_AC, caudal ni retorno hasta confirmar uso y servicio |
+
+| DD-ACS-012 | 2026-12-05 | Reclasificar los LAV-2 de B08 (Second handle 30CD; Third handle 3587) como candidatos excluidos del subtotal privado; mantener 18 LAV-2 de recintos de habitación como uso privado inferido (13.5 UA_AC condicionales). Mantener las 20 duchas A-ACS-002 como supuesto, sin coordenadas de ducha en B08. | Auditoría Claude Auxiliar 1 REV01: B08 abre al vestíbulo y no presenta zona húmeda visible. Evitar contabilizar automáticamente B08 como baño privado y evitar ubicar duchas por inferencia. | Aplicada al inventario; pendiente confirmar uso de B08, uso privado de los otros 18 y ubicaciones físicas de las 20 duchas |
