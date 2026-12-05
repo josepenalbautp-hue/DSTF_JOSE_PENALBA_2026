@@ -43,7 +43,7 @@ Si el asistente no tiene permiso de escritura en el workspace, debe declarar lit
 | Claude Auxiliar 1 | Comparar inventario y diferencias arquitectónicas Segundo/Tercero | `05_AUDITS/CLAUDE/AUDIT_CLAUDE_INVENTORY_REV01.md` |
 | Claude Auxiliar 2 | Revisar topología preliminar y opciones de cuartos técnicos con planos; sin dibujar ni dimensionar | `05_AUDITS/CLAUDE/AUDIT_CLAUDE_TOPOLOGY_REV01.md` |
 | Claude Auxiliar 3 | Preparar checklist de QA para balances; esperar CSV de segmentos para auditar números | `05_AUDITS/CLAUDE/CHECKLIST_QA_BALANCES_ACS_REV00.md` |
-| Gemini | Auditar literalmente DSTF-03-04 páginas 32–52 | `05_AUDITS/GEMINI/AUDIT_GEMINI_DSTF0304_ACS_REV01.md` |
+| Gemini | Auditar literalmente DSTF-03-04 páginas 32–52 | `05_AUDITS/GEMINI/auditor_a_literal_dstf_03_04_p_ginas_32_52.md` |
 | Grok | Revisar WSFU, hipótesis, unidades y ecuaciones sin sustituir el método del profesor | `05_AUDITS/GROK/REVIEW_GROK_ACS_REV01.md` |
 | Copilot | Verificar estructura, CSV, validaciones y automatización; no fabricar longitudes | `06_AUTOMATION/COPILOT/QA_REPO_AUTOMATION_ACS_REV01.md` |
 | ChatGPT | Integrar fuentes; construir Excel/PDF cuando reciba CAD medido y auditorías | `05_AUDITS/CHATGPT/PLAN_INTEGRACION_EXCEL_PDF_ACS_REV01.md` |
@@ -63,23 +63,31 @@ Si el asistente no tiene permiso de escritura en el workspace, debe declarar lit
 Un trabajo solo cuenta como terminado si: (a) el archivo existe en la ruta indicada; (b) se puede abrir; (c) contiene datos trazables a fuente/CAD/supuesto; (d) no contiene magnitudes inventadas; y (e) el agente presenta una lista de comprobación. Chat output, capas vacías, capturas aisladas o archivos vacíos no son entregables técnicos.
 
 
-## Actualización de ejecución — 2026-12-05
+## Actualización de ejecución — verificada en GitHub, 2026-12-05
 
-### Hecho y registrado en GitHub
+### Archivos ya registrados en `main`
 
-- `05_AUDITS/AUTODESK ASSISTANT/AUDIT_CAD_ACS_REV02.md`
-- `05_AUDITS/AUTODESK ASSISTANT/COMPARACION_DWG_REV02_REV01.md`
-- `03_ENGINEERING_CALCULATIONS/05_HOT_WATER/CAD_SEGMENTS_AC_REV01.csv` — solo encabezado, 0 filas de segmentos medidos.
-- `03_ENGINEERING_CALCULATIONS/05_HOT_WATER/CAD_SEGMENTS_AC_REV01_STATUS.md` — explica el estado de plantilla.
-- Orden de Claude Auxiliar 3 actualizada: preparar checklist ahora, esperar CSV con registros medidos para QA numérico.
+- Autodesk Assistant: auditoría REV02 y matriz DWG–PDF parcial (transcripciones creadas por ChatGPT a partir del contenido entregado; no fueron escritas por la sesión Autodesk).
+- Claude Auxiliar 2: `AUDIT_CLAUDE_TOPOLOGY_REV01.md` — topología conceptual, sin trazado ni equipos definitivos.
+- Claude Auxiliar 3: `CHECKLIST_QA_BALANCES_ACS_REV00.md` — checklist preparatorio; no hay balance numérico.
+- Gemini: `GEMINI/auditor_a_literal_dstf_03_04_p_ginas_32_52.md`.
+- Grok: `GROK/REVIEW_GROK_ACS_REV01.md`.
+- Copilot: informe QA, validador y pruebas unitarias en `06_AUTOMATION/COPILOT/`.
+- CSV `CAD_SEGMENTS_AC_REV01.csv` existe como plantilla con encabezado y 0 registros.
 
-### Salidas que siguen pendientes de importación
+### Archivos que siguen pendientes en el repositorio
 
-- Gemini: archivo local del usuario `05_AUDITS/GEMINI/auditor_a_literal_dstf_03_04_p_ginas_32_52.md`. No está todavía en este repositorio.
-- Grok: archivo local del usuario `05_AUDITS/GROK/REVIEW_GROK_ACS_REV01.md`. No está todavía en este repositorio.
+- Claude Principal: `AUDIT_CLAUDE_CAD_GRAPHICS_REV01.md`.
+- Claude Auxiliar 1: `AUDIT_CLAUDE_INVENTORY_REV01.md`.
 
-Para registrar estos dos resultados se requiere importar los archivos originales; no reconstruirlos a partir de resúmenes del chat.
+El usuario reporta que Principal y Auxiliar 1 estarán temporalmente disponibles a partir de las 4:10 p. m.; no se consideran entregados hasta que sus archivos aparezcan en `main`.
 
-### Estado CAD
+### Hallazgos de control actualizados
 
-La matriz DWG–PDF sigue con 0 filas comparadas contra PDF dentro del informe Autodesk Assistant. No declarar REV02 reconciliada. No crear geometría ficticia ni completar el CSV de segmentos con valores estimados.
+- La repetición de `30F3` quedó resuelta como error de transcripción en Autodesk REV01: el informe reporta una entidad para ese handle y 10 LAV-2 en Second y 10 en Third. La asignación de cada LAV-2 a recinto/habitación sigue pendiente.
+- El informe de Claude Auxiliar 2 indica que sus DXF REV02/REV02A no tienen los hashes de auditorías previas; aunque sus entidades LINE, INSERT y LWPOLYLINE son idénticas entre sí, su equivalencia con el DWG vigente no está demostrada.
+- Los seis PDF REV02 existen, pero la comparación geométrica MCP_TEST–PDF no está completada.
+- Los directorios REV03 CAD/PDF contienen solo `.gitkeep`; no hay red ACS trazada ni segmentos medidos.
+- No existe aún Excel activo de balances ni informe PDF final.
+
+No elevar el avance global del 30% por la incorporación de auditorías documentales. No inventar datos ni tratar topología conceptual como trazado CAD.
