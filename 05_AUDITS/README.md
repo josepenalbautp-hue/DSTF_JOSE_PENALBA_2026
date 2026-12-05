@@ -33,3 +33,18 @@ No hacer commits/push simultáneos desde varios agentes. Revisar los cambios y c
 7. Autodesk Assistant REV01 reportó 10 LAV-2 en Segundo y 10 en Tercero; 30F3 es una sola entidad. La comparación con los PDF REV02 sigue PENDIENTE.
 8. No seleccionar bomba ni diámetros hasta recibir segmentos CAD medidos, cotas, accesorios, material, aislamiento y condiciones de diseño.
 9. Las salidas de IA son auditorías; las decisiones se consolidan después de revisión del proyectista.
+
+
+## Estado de las entregas recibidas — 2026-12-05
+
+| Agente | Estado actual |
+|---|---|
+| Autodesk Assistant | `AUDIT_CAD_ACS_REV02.md` y `COMPARACION_DWG_REV02_REV01.md` ya están registrados. La comparación PDF sigue incompleta; no hay DWG REV03 ni CSV medido. |
+| Gemini | El usuario descargó el informe en su equipo. El archivo fuente todavía no fue importado a este repositorio; se requiere recibir el archivo para incorporarlo sin reconstruirlo desde un resumen. |
+| Grok | El usuario descargó `REVIEW_GROK_ACS_REV01.md` en su equipo. El archivo fuente todavía no fue importado a este repositorio; se requiere recibir el archivo para incorporarlo sin reconstruirlo desde un resumen. |
+| Claude Auxiliar 3 | Puede preparar checklist QA ahora usando `CAD_SEGMENTS_AC_REV01.csv` (plantilla de encabezado con 0 tramos). La auditoría numérica permanece bloqueada hasta recibir mediciones reales. |
+| Claude Principal y Auxiliares 1–2 | Según el usuario, temporalmente indisponibles hasta las 10:30 a. m. |
+| Copilot | Su auditoría del repositorio/CSV es independiente y puede ejecutarse ahora. |
+| ChatGPT | Integración final y Excel/PDF definitivos pendientes de CAD medido y auditorías fuente. |
+
+Los informes locales de Gemini y Grok no deben marcarse como importados hasta recibir sus archivos originales y verificar su contenido.
