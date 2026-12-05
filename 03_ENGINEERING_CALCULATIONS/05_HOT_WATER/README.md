@@ -20,4 +20,9 @@ No introducir demandas finales ni dimensionar bomba antes de cerrar el trazado C
 
 ## Inventario de puntos ACS — actualización REV01
 
-El inventario contiene ahora **46 registros**: 20 duchas asumidas A-ACS-002, 20 lavamanos de habitaciones preliminares y 6 registros candidatos excluidos (2 fregaderos/lavadero, 2 grupos de ovalines y 2 LAV-2 adicionales: Ground handle 330D y First handle 302C). Los candidatos no se incluyen en la demanda ACS hasta confirmar uso, necesidad de agua caliente y conexión al retorno.
+El inventario contiene **46 registros**: 20 duchas asumidas A-ACS-002; 18 LAV-2 asociados a recintos de habitación, con uso privado inferido y subtotal condicional de 13.5 UA_AC; 2 LAV-2 B08 (handles 30CD y 3587) reclasificados como candidatos por abrir al vestíbulo; y 6 candidatos previos excluidos. Los B08 no se incluyen en UA_AC privado. Las 20 duchas permanecen como supuesto; B08 no tiene zona húmeda visible y no se asigna ubicación física. Ningún candidato entra en demanda ACS hasta confirmar uso, necesidad de ACS y retorno.
+
+
+## Orden de ejecución CAD
+
+La fase de producción está regida por `05_AUDITS/WORK_ORDERS/01_EJECUCION_CAD_ACS_REV03_STAGE1.md`. El CSV de segmentos continúa vacío hasta que el operador CAD haya trazado y medido la geometría real.
