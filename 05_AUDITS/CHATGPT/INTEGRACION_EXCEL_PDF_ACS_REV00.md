@@ -12,7 +12,7 @@ Se prepararon dos archivos fuera del árbol GitHub, disponibles como descargas e
 
 | Archivo | Tamaño comprobado | Contenido | Estado GitHub |
 |---|---:|---|---|
-| `BALANCES_RECIRCULACION_ACS_REV00_INTEGRADO.xlsx` | 111,362 bytes | Libro activo de 11 hojas, fórmulas y QA | Generado; pendiente de copiar al workspace y commit |
+| `BALANCES_RECIRCULACION_ACS_REV00_INTEGRADO.xlsx` | 111,367 bytes | Libro activo de 11 hojas, fórmulas y QA | Generado; pendiente de copiar al workspace y commit |
 | `INFORME_RECIRCULACION_ACS_REV00_PRELIMINAR.pdf` | 130,517 bytes | Memoria preliminar de auditoría y criterios, 13 páginas | Generado; pendiente de copiar al workspace y commit |
 
 **No se registran como archivos existentes en GitHub en esta revisión.** Los archivos deben copiarse desde las descargas del chat a `08_DELIVERABLES/2026-12-05/` y después agregarse mediante un commit local.
