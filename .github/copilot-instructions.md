@@ -4,7 +4,7 @@
 Academic project for Diseño de Sistemas Térmicos y Fluídicos. Independent work packages:
 - Sanitary drainage and ventilation.
 - Cold potable water.
-- Domestic hot water (DHW) supply and recirculation, now explicitly included by the designer.
+- Domestic hot water (DHW) supply and recirculation.
 
 Master workbook for sanitary/cold water:
 `03_ENGINEERING_CALCULATIONS/00_PLUMBING_MASTER/MEMORIA_PLOMERIA_SANITARIO_POTABLE_REV00.xlsx`
@@ -15,14 +15,16 @@ Separate DHW workbook:
 ## Engineering rules
 1. Never invent architectural quantities, floor levels, pipe lengths, elevations, occupancy, fixture flows, pipe material, insulation, or design conditions.
 2. Record designer-authorized assumptions separately from CAD-verified facts.
-3. Keep sanitary UD, cold-water units, and hot-water units separate. Do not reuse cold-water Hunter values as hot-water demand.
-4. Use course PDFs as primary academic references. Preserve their original values and identify dimensional/editorial inconsistencies instead of silently correcting them.
-5. Do not assume six sanitary stacks or six water risers. Their number must follow verified geometry and calculations.
-6. Do not assume every floor is identical. Second and Third floors must be checked separately.
-7. The designer authorized including 20 room showers (10 on Second and 10 on Third) as an explicit design-scope assumption, although the base CAD does not show shower blocks. Keep this status visible.
-8. DSTF-03-04 p.37 does not show a shower row in the hot-water appliance-unit table. Do not invent hot-water units for showers. Obtain a source/teacher criterion or a separately documented flow basis.
-9. DSTF-03-04 p.35 prints a demand table labelled L/s at 60 °C. Do not use its values as actual flow rates until the units and meaning are clarified.
-10. Do not choose hotel class, laundry service, guest occupancy, or heater temperature without explicit basis. Keep alternatives visible until resolved.
+3. Keep sanitary UD, course UA for cold water, course UA_AC for hot water, and external IPC/UPC WSFU in separate columns and calculation methods.
+4. Do not add WSFU to UA_AC. Do not interpret WSFU as L/s or as recirculation flow.
+5. Use course PDFs as primary academic references. Preserve original values and identify dimensional/editorial inconsistencies instead of silently correcting them.
+6. For preliminary external pipe-sizing comparison, the designer has authorized IPC 2024 Appendix E Table E103.3(2): private shower head = 1.0 hot WSFU, 1.0 cold WSFU, 1.4 total; private lavatory = 0.5 hot, 0.5 cold, 0.7 total. This is an external preliminary reference only; do not state that IPC is the locally adopted Panamanian code. Use one consistent method for each hydraulic run.
+7. The designer authorized 20 room showers (10 on Second and 10 on Third) as an explicit scope assumption, although the base CAD does not show shower blocks. Keep this status visible.
+8. DSTF-03-04 p.37 does not show a shower row. Do not invent course UA_AC for showers or use the course row "Baño" by analogy.
+9. DSTF-03-04 p.35 prints a demand table labelled L/s at 60 °C. Do not use its values as actual flow rates until units/meaning are clarified.
+10. Preliminary temperature scenario: hotel for personal hygiene, heater 140–150 °F and service 130–140 °F per DSTF-03-04 p.36. Do not adopt 180 °F for the whole building unless hotel laundry/sanitization requirement is confirmed; evaluate a local booster separately if justified.
+11. Recirculation flow is derived from thermal losses and allowable temperature drop; it is not the same as peak shower flow or WSFU.
+12. Do not choose hotel class, laundry service, guest occupancy, or equipment location without evidence. Keep alternatives visible.
 
 ## Workbook rules
 - Preserve the sanitary/cold-water master. DHW calculations belong in the separate hot-water workbook.
@@ -31,16 +33,19 @@ Separate DHW workbook:
 - Prefer formula-driven calculations; do not replace formulas with hardcoded results.
 - Scan formula errors and validate units/dimensional consistency.
 - Distinguish blank "not supplied" from zero.
+- If using IPC WSFU, keep hot, cold and combined columns separate and use the matching Appendix E demand procedure.
 
 ## CAD rules
 - Never modify files in `00_ORIGINALES_NO_MODIFICAR`.
 - Create a separate working copy for MEP design. Do not edit the original architecture DWG.
-- Keep the six architectural REV02 PDFs as current geometric reference; do not extrapolate an unshown seventh level.
+- Do not assume MCP_TEST is the same revision as the six REV02 floor PDFs; reconcile first.
 - Check INSUNITS/geometry before inserting blocks or XREFs. Never perform blind 39.37/0.0254 conversions.
 - Use prior-year CAD/PDF examples only for graphical organization, layers, linetypes, annotation, plans and isometrics. Do not copy dimensions, lengths, pipe sizes, capacities, fixture counts or hydraulic design.
-- Mark the 20 assumed showers with an explicit assumption note/layer; do not represent them as CAD-verified.
+- Mark 20 assumed showers with an explicit assumption note/layer; do not represent them as CAD-verified.
+- Keep ACS supply and ACS return on separate layers; never use the cold-water layer to represent recirculation return.
 - Do not select pipe diameters or pump models before routing, lengths, fittings, materials, insulation and loads are documented.
 - Keep AutoCAD MCP read-only for audit/export. Draw only in an authorized working copy.
+- Autodesk Assistant audit reports 11 LAV-2 in Second, but its supplied handle list repeats 30F3; count unique handles and resolve by targeted entity lookup before changing the inventory.
 
 ## Code and automation
 - Prefer reproducible Python scripts with tests.
