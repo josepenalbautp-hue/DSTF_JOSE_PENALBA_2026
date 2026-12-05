@@ -8,7 +8,7 @@
 
 ## 1. Propósito
 
-Comparar el DWG activo \`MCP_TEST.dwg\` con los seis planos arquitectónicos REV02 para determinar si el DWG es una base razonable para el desarrollo MEP.
+Comparar el DWG activo `MCP_TEST.dwg` con los seis planos arquitectónicos REV02 para determinar si el DWG es una base razonable para el desarrollo MEP.
 
 ## 2. Limitación de acceso reportada
 
