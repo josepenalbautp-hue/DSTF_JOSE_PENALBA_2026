@@ -43,9 +43,19 @@ Separate DHW workbook:
 - Use prior-year CAD/PDF examples only for graphical organization, layers, linetypes, annotation, plans and isometrics. Do not copy dimensions, lengths, pipe sizes, capacities, fixture counts or hydraulic design.
 - Mark 20 assumed showers with an explicit assumption note/layer; do not represent them as CAD-verified.
 - Keep ACS supply and ACS return on separate layers; never use the cold-water layer to represent recirculation return.
+- Autodesk Assistant REV01 reports 10 unique LAV-2 in Second (handles 30AC, 30B1, 30BB, 30C0, 30CD, 30DD, 30E0, 30EB, 30F0, 30F3) and 10 in Third. Handle 30F3 is one entity; its repetition in REV00 was a transcription error. Treat these as reported MCP results until evidence/log is attached.
+- No final correspondence between MCP_TEST.dwg and the six REV02 PDFs has been established.
 - Do not select pipe diameters or pump models before routing, lengths, fittings, materials, insulation and loads are documented.
 - Keep AutoCAD MCP read-only for audit/export. Draw only in an authorized working copy.
-- Autodesk Assistant audit reports 11 LAV-2 in Second, but its supplied handle list repeats 30F3; count unique handles and resolve by targeted entity lookup before changing the inventory.
+
+## Workspace and deliverable rules
+- Open the local repository workspace and confirm its root before editing.
+- Write requested deliverables to their exact repository paths. A chat answer alone is not a completed task.
+- After writing, verify files exist (Test-Path/Get-Item in PowerShell or equivalent), report file size, and show git status --short.
+- Never claim that a file, DWG, PDF, or CSV was created unless it was verified to exist and open.
+- Do not overwrite user changes. If the Git tree is dirty, inspect and stop before pull/merge.
+- Do not commit or push concurrently with other agents. Consolidate and commit only after reviewing all outputs.
+- Use synthetic data only for software tests and label it TEST; never present it as project measurements.
 
 ## Code and automation
 - Prefer reproducible Python scripts with tests.
