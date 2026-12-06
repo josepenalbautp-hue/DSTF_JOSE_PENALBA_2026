@@ -1,0 +1,5 @@
+﻿Ref.,Punto inicio,Punto fin,Longitud,Interpretación,Validación
+DIST-02-A,"(26.2269, 21.3434)","(27.3269, 21.3434)",1.1000 u,1.10 m — vano doble,✅ plausible
+DIST-02-B,"(23.0119, 16.4434)","(23.0119, 19.4434)",3.0000 u,3.00 m — altura de vano,✅ plausible
+DIST-02-C,"(41.0119, 16.4434)","(23.0119, 16.4434)",18.0000 u,18.00 m — línea de fachada,✅ plausible
+DIST-02-D,"(180.2527, 24.7769)","(173.9027, 24.7769)",6.3500 u,6.35 m — corredor/sala Second,✅ plausible

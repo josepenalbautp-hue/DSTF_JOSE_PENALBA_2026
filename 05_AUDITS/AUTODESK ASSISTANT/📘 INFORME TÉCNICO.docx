@@ -1,0 +1,12 @@
+﻿Operación,Estado,Motivo
+"Leer DWG activo (entidades, capas, variables)",✅ Ejecutado,Herramienta disponible
+Verificar handles por consulta directa,✅ Ejecutado,Herramienta disponible
+Medir segmentos (equivalente DIST),✅ Ejecutado,"Campos start, end, length"
+"Leer archivos del repositorio (.md, .pdf)",❌ No ejecutado,Sin herramienta de filesystem
+git status --short,❌ No ejecutado,Sin herramienta de shell
+Crear SAVEAS / copiar DWG,❌ No ejecutado,Sin herramienta de escritura CAD
+Crear capas ACS (LAYER command),❌ No ejecutado,Sin herramienta de escritura CAD
+Cambiar INSUNITS,❌ No ejecutado,Sin herramienta de escritura CAD
+Exportar PDF,❌ No ejecutado,Sin herramienta de exportación
+Escribir CSV / MD en workspace,❌ No ejecutado,Sin herramienta de filesystem
+Acceder a GitHub / Issue #1,❌ No ejecutado,Sin herramienta de red

@@ -1,0 +1,24 @@
+﻿Capa,Color,Linetype,LW,En uso,Bloqueada
+0,7,Continuous,0.25 mm,✅,❌
+Defpoints,7,Continuous,0.25 mm,✅,❌
+5,252,Continuous,0.25 mm,✅,❌
+0.1,1,Continuous,0.25 mm,✅,❌
+0.2,2,Continuous,0.25 mm,✅,❌
+0.25,171,Continuous,0.25 mm,✅,❌
+0.5,5,Continuous,0.25 mm,✅,❌
+1,2,Continuous,0.25 mm,✅,❌
+2,2,Continuous,0.25 mm,✅,❌
+4,21,Continuous,0.25 mm,✅,❌
+DOOR WINDOW 1 100,"RGB 102,102,102",Continuous,0.15 mm,✅,❌
+FURNITURE F 1 100,"RGB 147,151,154",Continuous,0.13 mm,✅,❌
+WALL 1 100,250,Continuous,0.30 mm,✅,❌
+TREE I 1 100,"RGB 175,180,207",Continuous,0.09 mm,✅,❌
+SEGMENTED 1 100,253,Continuous,0.35 mm,✅,❌
+HATCH F 1 100,"RGB 201,201,201",Continuous,0.00 mm,✅,❌
+CUT 1 100,"RGB 46,46,46",ACAD_ISO12W100,0.05 mm,✅,❌
+01-Text 1 100,250,Continuous,0.25 mm,✅,❌
+gas,211,GAS_LINE,0.25 mm,⬜,🔒
+agua caliente,10 (rojo),ACAD_ISO12W100,0.25 mm,⬜,🔒
+agua fría,150 (cian),TRAZO_Y_PUNTO,0.25 mm,⬜,🔒
+Layer1,150,GAS_LINE,0.25 mm,⬜,❌
+SCI,110,SCILINE,0.25 mm,⬜,🔒

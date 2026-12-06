@@ -1,0 +1,12 @@
+﻿Capa,Color ACI,Linetype,Lineweight,Nota
+ACS-SUMINISTRO,10 (rojo),ACAD_ISO02W100,0.35 mm,Suministro ACS — no reutilizar agua caliente si linetype no plotea
+ACS-RETORNO,30 (naranja),ACAD_ISO04W100,0.25 mm,Retorno recirculación — no azul/cian
+ACS-DUCHAS-SUPUESTO,40,DASHED,0.18 mm,Supuesto A-ACS-002
+ACS-EQUIPOS,6 (magenta),Continuous,0.35 mm,"Calentador, bomba, tanque"
+ACS-VALVULAS,1 (rojo),Continuous,0.25 mm,Válvulas de balance y corte
+ACS-ANOTACIONES,7 (blanco),Continuous,0.13 mm,"IDs, notas, schedule"
+ACS-MONTANTES,50,CENTER,0.25 mm,Montantes verticales
+ACS-RAMALES,51,ACAD_ISO02W100,0.18 mm,Ramales horizontales
+ACS-AISLAMIENTO,8,PHANTOM,0.13 mm,Aislamiento térmico
+ACS-COTAS,7,Continuous,0.13 mm,Cotas y dimensiones ACS
+ACS-XREF-ARQU,9,Continuous,0.09 mm,Arquitectura como referencia bloqueada

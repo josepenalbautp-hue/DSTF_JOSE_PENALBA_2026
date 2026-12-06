@@ -1,0 +1,5 @@
+﻿Variable,Valor actual,Valor requerido,Estado
+INSUNITS,Inches (1),Meters (6),🔴 PENDIENTE
+MEASUREMENT,imperial,metric (0),🔴 PENDIENTE
+lengthUnit,Decimal,—,—
+angleUnit,Decimal degrees,—,OK
