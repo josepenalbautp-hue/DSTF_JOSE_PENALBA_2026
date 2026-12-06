@@ -1,0 +1,21 @@
+﻿ID_terminal,Planta,Recinto_inferido,Handle,X_modelo_m,Y_modelo_m,Bloque,Uso_inferido,Estado_en_DXF,Limitacion
+LV-2-B01,Segundo,2-B01,30EB,174.30,32.13,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B02,Segundo,2-B02,30F0,179.77,36.46,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B03,Segundo,2-B03,30F3,180.65,34.23,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B04,Segundo,2-B04,30AC,181.10,29.28,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B05,Segundo,2-B05,30B1,181.25,29.28,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B06,Segundo,2-B06,30BB,181.10,25.68,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B07,Segundo,2-B07,30C0,181.25,25.68,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B08,Segundo,2-B08,30CD,177.65,21.83,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B09,Segundo,2-B09,30DD,181.95,21.18,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-2-B10,Segundo,2-B10,30E0,182.10,21.18,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B01,Tercero,3-B01,35A5,216.89,32.13,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B02,Tercero,3-B02,35AA,222.36,36.46,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B03,Tercero,3-B03,35AD,223.24,34.23,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B04,Tercero,3-B04,3566,223.69,29.28,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B05,Tercero,3-B05,356B,223.84,29.28,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B06,Tercero,3-B06,3575,223.69,25.68,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B07,Tercero,3-B07,357A,223.84,25.68,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B08,Tercero,3-B08,3587,220.24,21.83,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B09,Tercero,3-B09,3597,224.54,21.18,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
+LV-3-B10,Tercero,3-B10,359A,224.69,21.18,LAV-2,Privado (probable; baño anexo a habitación; sin rótulo),Verificado,DXF REV02; correlación con DWG activo pendiente
