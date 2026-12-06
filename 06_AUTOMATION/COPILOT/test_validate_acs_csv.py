@@ -14,6 +14,12 @@ def test_shower_rows() -> list[dict[str, str]]:
     rows = []
     for floor_number, floor in ((2, "Segundo"), (3, "Tercero")):
         for room_number in range(1, 11):
+            note = (
+                "TEST: A-ACS-002; B08 sin zona húmeda visible en PDF; "
+                "no asignar coordenada física de ducha"
+                if room_number == 8
+                else "TEST: A-ACS-002; no hay bloque de ducha verificado"
+            )
             rows.append(
                 {
                     "ID": f"TEST-SH-{floor_number}-{room_number:02}",
@@ -27,7 +33,7 @@ def test_shower_rows() -> list[dict[str, str]]:
                     "UA_AC_unidad": "",
                     "UA_AC_total": "",
                     "Estado": "SUPUESTO_AUTORIZADO_NO_CAD",
-                    "Nota": "TEST: A-ACS-002; no hay bloque de ducha verificado",
+                    "Nota": note,
                 }
             )
     return rows

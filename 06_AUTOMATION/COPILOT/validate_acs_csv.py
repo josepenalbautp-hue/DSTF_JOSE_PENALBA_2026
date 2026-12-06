@@ -327,10 +327,23 @@ def validate_inventory(headers: list[str], rows: list[dict]) -> dict:
 
     for row_number, row, status, _ in shower_rows:
         note = _text(row.get("Nota")).casefold()
+        no_cad_evidence = any(
+            phrase in note
+            for phrase in (
+                "no hay bloque de ducha verificado",
+                "no existe bloque de ducha verificado",
+                "sin zona húmeda visible en pdf",
+                "sin zona humeda visible en pdf",
+                "posición física pendiente",
+                "posicion fisica pendiente",
+                "no asignar coordenada física de ducha",
+                "no asignar coordenada fisica de ducha",
+            )
+        )
         if (
             status != "SUPUESTO"
             or "A-ACS-002" not in _text(row.get("Nota"))
-            or "no hay bloque de ducha verificado" not in note
+            or not no_cad_evidence
             or _text(row.get("Estado")) != "SUPUESTO_AUTORIZADO_NO_CAD"
         ):
             shower_check["status"] = "ERROR"
