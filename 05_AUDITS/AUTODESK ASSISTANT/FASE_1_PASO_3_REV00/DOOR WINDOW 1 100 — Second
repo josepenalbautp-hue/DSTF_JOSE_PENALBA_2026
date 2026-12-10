@@ -1,0 +1,20 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+3173–3176,line,"172.40–172.50, 20.68",22.68,2.00,Jambas puerta interior (4 líneas),ALTA
+2CCC,line,"180.25, 24.78","173.90, 24.78",6.35,Marco ventana corrida,ALTA
+2CCE,line,"180.25, 32.28","171.60, 32.28",8.65,Marco ventana corrida,ALTA
+2CD3,line,"171.80, 19.48","173.65, 19.48",1.85,Marco ventana fachada Sur,ALTA
+2CD7,line,"175.60, 19.48","180.35, 19.48",4.75,Marco ventana fachada Sur,ALTA
+2CD8,line,"181.05, 19.48","183.53, 19.48",2.48,Marco ventana fachada Sur,ALTA
+"2CDB, 2CDC",line,"174.22, 21.08","175.32, 21.08",1.10,Marco ventana interior,ALTA
+2D80–2D8B,line,179.90–182.45,varios,1.20,Marcos ventanas interiores,ALTA
+"2D99, 2D9C",line,"174.15, 26.08","176.05, 26.08",1.90,Marco ventana interior,ALTA
+"2DBF, 2DC0",line,"174.15, 30.48","176.05, 30.48",1.90,Marco ventana interior,ALTA
+2C8B,arc,"C:(196.45,59.14) r=25.89",240°→255°,6.78,Arco apertura puerta grande,ALTA
+"2D45, 2D46",arc,"C:(176.40,1.38) r=17.54–17.56",86°→90°,1.10,Arcos apertura puerta fachada,ALTA
+2D76–2D79,arc,"C:(181.20,43.07) r=24.41–24.43",269°→275°,1.20–2.40,Arcos apertura puertas,ALTA
+"3396, 3397",polyline,"(185.49,30.48)→(185.11,31.98)",—,1.55,Línea de fachada curva,MEDIA
+339D–33AC,polyline,"(185.97,27.70)→(186.17,21.28)",—,1.50–2.00,Líneas de fachada curva,MEDIA
+"33B3, 33B4",polyline,"(184.67,33.36)→(183.95,35.21)",—,2.00,Línea de fachada curva,MEDIA
+"370A, 370B",polyline,"(185.89,19.02)→(183.44,36.80)",—,18.27,Línea de fachada completa,ALTA
+"3CA0, 3CAA",polyline,"171.08–171.25, 25.30–26.10",—,1.80–2.00,Símbolo ventana en muro,ALTA
+"3EEB, 3EEC",polyline,"174.15–176.05, 26.13–26.18",—,1.94–2.14,Símbolo ventana en muro,ALTA

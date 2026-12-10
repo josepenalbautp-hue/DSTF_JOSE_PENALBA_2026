@@ -1,0 +1,24 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Ángulo,Clasificación propuesta,Confianza
+2BD5,line,"23.01, 19.44","23.01, 36.44",17.00,90°,Pared exterior Oeste,ALTA
+2BD2,line,"23.01, 36.44","35.41, 37.05",12.41,3°,Pared exterior Norte,ALTA
+3134,line,"35.54, 19.44","23.01, 19.44",12.53,180°,Pared exterior Sur,ALTA
+2C0A,arc,"C:(28.96,-0.77) r=34.16",78°→89°,6.93,—,Muro curvo fachada,MEDIA
+2C0B,arc,"C:(28.96,-0.77) r=34.36",77°→89°,7.65,—,Muro curvo fachada (paralelo),MEDIA
+2C0F,arc,"C:(28.96,-0.77) r=37.36",80°→80°,0.35,—,Segmento curvo menor,BAJA
+81F3,arc,"C:(9.86,24.38) r=28.51",24°→26°,1.42,—,Muro curvo esquina NE,MEDIA
+81F5,arc,"C:(9.72,24.57) r=28.42",1°→11°,4.85,—,Muro curvo fachada Este,MEDIA
+81F7,arc,"C:(9.72,24.57) r=28.42",355°→0°,2.60,—,Segmento curvo fachada,MEDIA
+81F8,arc,"C:(9.72,24.57) r=28.62",354°→11°,8.35,—,Muro curvo fachada Este (exterior),MEDIA
+2BD4,line,"23.21, 20.44","23.21, 24.64",4.20,90°,Pared interior vertical,ALTA
+2BF4,line,"23.21, 26.62","23.21, 32.14",5.53,90°,Pared interior vertical,ALTA
+2BF5,line,"23.21, 32.74","23.21, 36.15",3.41,90°,Pared interior vertical,ALTA
+2C4D,line,"25.66, 19.64","25.66, 23.19",3.55,90°,Pared interior,ALTA
+2C4E,line,"25.91, 19.74","25.91, 21.34",1.60,90°,Jamba/marco ventana,ALTA
+2C4F,line,"27.41, 19.74","27.41, 21.34",1.60,90°,Jamba/marco ventana,ALTA
+2C50–2C54,line,26.23–27.41,varios,0.08–0.42,varios,Detalles marco ventana,ALTA
+2C64,line,"32.36, 19.64","29.76, 19.64",2.60,180°,Segmento pared Sur,ALTA
+2C65,line,"27.41, 19.74","25.91, 19.74",1.50,180°,Segmento pared Sur,ALTA
+2C68–2C86,line,varios,varios,0.10–2.50,varios,Paredes interiores / detalles,ALTA
+402F,circle,"C:(35.74,19.59) r=0.25",—,—,Símbolo/detalle constructivo,BAJA,
+4031,circle,"C:(37.95,21.81) r=0.25",—,—,Símbolo/detalle constructivo,BAJA,
+"32E7, 2C0F",arc,"C:(28.96,-0.77) r=37.21",79°→80°,0.63,—,Segmento curvo menor,BAJA

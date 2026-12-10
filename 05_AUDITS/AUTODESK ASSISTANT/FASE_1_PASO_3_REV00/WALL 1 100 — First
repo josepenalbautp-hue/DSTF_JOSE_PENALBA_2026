@@ -1,0 +1,13 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+2F61,line,"121.24, 19.18","121.24, 36.18",17.00,Pared exterior Oeste,ALTA
+2F60,line,"121.24, 36.18","133.63, 36.78",12.41,Pared exterior Norte,ALTA
+81F0,arc,"C:(107.94,24.30) r=28.62",0°→1°,0.60,Muro curvo fachada Este,MEDIA
+81F1,arc,"C:(108.09,24.11) r=28.51",16°→17°,0.42,Segmento curvo,MEDIA
+81F2,arc,"C:(108.09,24.11) r=28.51",26°→26°,0.44,Segmento curvo,MEDIA
+2F8F,line,"123.89, 19.18","123.89, 24.48",5.30,Pared interior vertical,ALTA
+2F90,line,"124.14, 19.48","124.14, 21.08",1.60,Jamba ventana,ALTA
+2F91,line,"125.64, 19.48","125.64, 21.08",1.60,Jamba ventana,ALTA
+2F87,line,"131.49, 31.98","126.19, 31.98",5.30,Pared interior horizontal,ALTA
+"2FA1, 2FA2",line,"130.49–131.49, 24.48",24.88,0.40,Pilares/esquinas,ALTA
+2FB9,line,"121.39, 20.18","121.39, 24.38",4.20,Pared interior vertical,ALTA
+"4056, 4057",circle,"C:(136.18,21.54) r=0.25",—,—,Símbolo constructivo,BAJA

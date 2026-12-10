@@ -1,0 +1,18 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+2E26,line,"69.01, 19.18","69.01, 36.18",17.00,Pared exterior Oeste,ALTA
+2E25,line,"69.01, 36.18","81.41, 36.78",12.41,Pared exterior Norte,ALTA
+32F7,arc,"C:(74.96,-1.04) r=37.36",80°→80°,0.35,Segmento curvo fachada,BAJA
+32FA,arc,"C:(74.96,-1.04) r=37.21",79°→80°,0.63,Segmento curvo fachada,BAJA
+3F67,arc,"C:(74.96,-1.04) r=34.36",77°→78°,0.72,Muro curvo fachada,MEDIA
+81FA,arc,"C:(55.87,24.11) r=28.51",24°→26°,1.42,Muro curvo esquina NE,MEDIA
+81FC,arc,"C:(55.87,24.11) r=28.51",16°→17°,0.42,Segmento curvo,MEDIA
+81FD,arc,"C:(55.72,24.30) r=28.32",1°→1°,0.10,Detalle curvo,BAJA
+81FE,arc,"C:(55.72,24.30) r=28.62",0°→1°,0.60,Segmento curvo,MEDIA
+2E28,line,"69.81, 19.18","69.01, 19.18",0.80,Segmento pared Sur,ALTA
+2E92,line,"71.66, 19.18","71.66, 24.48",5.30,Pared interior vertical,ALTA
+2E93,line,"71.91, 19.48","71.91, 21.08",1.60,Jamba ventana,ALTA
+2E94,line,"73.41, 19.48","73.41, 21.08",1.60,Jamba ventana,ALTA
+2EA1–2EA8,line,78.26–79.26,varios,0.40–1.00,Pilares/esquinas,ALTA
+2EB1,line,"74.31, 24.48","71.91, 24.48",2.40,Pared interior horizontal,ALTA
+2EBF,line,"69.16, 20.18","69.16, 24.38",4.20,Pared interior vertical,ALTA
+"4048, 4049",circle,"C:(83.96,21.54) r=0.25",—,—,Símbolo constructivo,BAJA

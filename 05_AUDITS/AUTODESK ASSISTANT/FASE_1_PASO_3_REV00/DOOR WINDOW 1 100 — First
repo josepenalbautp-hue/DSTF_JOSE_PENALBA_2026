@@ -1,0 +1,14 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+"2F88, 2F8E, 2FBF, 2FC0",line,"122.64–122.74, 20.68",22.68,2.00,Jambas puerta interior,ALTA
+"2FA6, 2FA7",line,"130.49, 24.48","124.14, 24.48",6.35,Marco ventana corrida,ALTA
+2FA8,line,"130.49, 32.28","121.84, 32.28",8.65,Marco ventana corrida,ALTA
+2FAD,line,"122.04, 19.48","123.89, 19.48",1.85,Marco ventana fachada Sur,ALTA
+2FB1,line,"125.84, 19.48","130.59, 19.48",4.75,Marco ventana fachada Sur,ALTA
+2FB2,line,"131.29, 19.48","133.76, 19.48",2.48,Marco ventana fachada Sur,ALTA
+"2FB6, 2FB7",line,"124.45, 21.08","125.55, 21.08",1.10,Marco ventana interior,ALTA
+2FBC,line,"121.54, 24.98","121.54, 31.88",6.90,Línea de fachada interior,MEDIA
+2F5E,arc,"C:(146.68,59.14) r=25.89",240°→255°,6.78,Arco apertura puerta grande,ALTA
+3393,polyline,"(136.08,19.06)→(136.56,24.38)",—,5.35,Línea de fachada curva,MEDIA
+"3682, 3684",polyline,"(136.55,24.98)→(135.50,31.98)",—,7.10,Línea de fachada curva,MEDIA
+"3686, 3688",polyline,"(135.38,32.38)→(133.82,36.39)",—,4.31,Línea de fachada curva,MEDIA
+"3C8C, 3C8F",polyline,"121.29–121.49, 25.30–26.10",—,1.80–2.00,Símbolo ventana en muro,ALTA

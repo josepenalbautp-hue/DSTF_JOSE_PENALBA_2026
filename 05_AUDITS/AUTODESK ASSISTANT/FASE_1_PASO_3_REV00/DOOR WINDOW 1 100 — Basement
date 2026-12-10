@@ -1,0 +1,17 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+2BD1,line,"23.01, 16.44","23.01, 19.44",3.00,Línea de acceso/umbral,MEDIA
+2C0C,line,"41.64, 34.43","41.01, 16.44",18.00,Línea de sección/corte ⚠️,BAJA
+2C0E,line,"32.96, 36.53","32.96, 36.37",0.15,Detalle menor,BAJA
+2C79,line,"26.23, 21.54","27.33, 21.54",1.10,Marco ventana (línea superior),ALTA
+2C7A,line,"26.23, 21.34","27.33, 21.34",1.10,Marco ventana (línea inferior),ALTA
+2C8A,line,"41.01, 16.44","23.01, 16.44",18.00,Línea de sección/límite inferior ⚠️,BAJA
+2EDC,line,"28.31, 20.54","28.31, 19.74",0.80,Detalle puerta/umbral,MEDIA
+"3136, 3137",line,"24.48, 21.20","24.48, 23.19",~2.00,Jambas puerta interior,ALTA
+3148–314F,line,27.61–32.36,varios,0.20–2.60,Marcos ventanas fachada Sur,ALTA
+2BD0,arc,"C:(48.46,59.41) r=25.89",240°→255°,6.78,Arco de apertura puerta,ALTA
+2BFC,arc,"C:(33.21,43.34) r=24.46",263°→281°,7.48,Arco de apertura puerta,ALTA
+2BFD,arc,"C:(23.62,43.34) r=24.46",269°→277°,3.41,Arco de apertura puerta,ALTA
+2BFE,arc,"C:(28.41,1.65) r=17.51",83°→97°,4.01,Arco de apertura puerta,ALTA
+2C46,arc,"C:(28.96,-0.77) r=35.79",76°→89°,8.49,Arco de apertura puerta grande,ALTA
+32EC–32F1,polyline,35.50–36.02,varios,0.40–7.25,Hoja de puerta + marco,ALTA
+"3B0E, 3B11",polyline,23.09–23.26,25.57–26.37,1.80–2.00,Símbolo ventana en muro,ALTA

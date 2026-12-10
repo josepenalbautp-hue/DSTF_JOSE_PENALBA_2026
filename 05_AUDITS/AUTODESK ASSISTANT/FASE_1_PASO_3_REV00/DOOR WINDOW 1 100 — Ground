@@ -1,0 +1,15 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+"2E4C, 2E91, 2ECF, 2ED0",line,"70.41–70.51, 20.68","70.41–70.51, 22.68",2.00,Jambas puerta interior (4 líneas paralelas),ALTA
+2E56,line,"72.18, 36.03","78.58, 36.34",6.41,Línea de fachada/ventana corrida,MEDIA
+"2EAC–2EAE, 2EF9",line,76.61–82.26,varios,1.65–3.00,Marcos ventanas fachada Este,ALTA
+"2EB2, 2EB3",line,"69.81, 19.48","71.66, 19.48",1.85,Marco ventana fachada Sur,ALTA
+2EB7,line,"73.61, 19.48","78.36, 19.48",4.75,Marco ventana fachada Sur,ALTA
+2EB8,line,"79.06, 19.48","81.54, 19.48",2.48,Marco ventana fachada Sur,ALTA
+"2EBC, 2EBD",line,"72.23, 21.08","73.33, 21.08",1.10,Marco ventana interior,ALTA
+3127–312A,line,"69.66, 13.58","69.66, 19.18",varios,Acceso/escalera exterior,MEDIA
+2E48,arc,"C:(69.62,43.07) r=24.46",269°→275°,2.65,Arco apertura puerta,ALTA
+2E8F,arc,"C:(74.96,-1.04) r=35.79",70°→83°,8.37,Arco apertura puerta grande,ALTA
+2ECE,arc,"C:(79.21,43.07) r=24.46",274°→281°,2.78,Arco apertura puerta,ALTA
+32FC–3301,polyline,81.10–82.02,varios,0.40–7.25,Hoja de puerta + marco,ALTA
+"2EC3, 2EC8",polyline,69.86–71.66,19.25–19.40,0.40,Símbolos ventana en muro,ALTA
+"3B1A, 3B1D",polyline,69.09–69.26,25.30–26.10,1.80–2.00,Símbolo ventana en muro,ALTA

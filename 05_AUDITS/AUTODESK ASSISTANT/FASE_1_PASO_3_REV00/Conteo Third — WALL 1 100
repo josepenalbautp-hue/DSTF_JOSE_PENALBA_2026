@@ -1,0 +1,11 @@
+﻿Handle,Tipo,"Start (X,Y)","End (X,Y)",Long.,Clasificación propuesta,Confianza
+35DA–35DD,line,"214.99–215.06, 20.68",22.68,2.00,Jambas puerta interior,ALTA
+3407,line,"222.84, 24.78","216.49, 24.78",6.35,Marco ventana corrida,ALTA
+3409,line,"222.84, 32.28","214.19, 32.28",8.65,Marco ventana corrida,ALTA
+340E,line,"214.39, 19.48","216.24, 19.48",1.85,Marco ventana fachada Sur,ALTA
+3412,line,"218.19, 19.48","222.94, 19.48",4.75,Marco ventana fachada Sur,ALTA
+3413,line,"223.64, 19.48","225.89, 19.48",2.25,Marco ventana fachada Sur,ALTA
+"3416, 3417",line,"216.81, 21.08","217.91, 21.08",1.10,Marco ventana interior,ALTA
+34B4–34BF,line,222.49–225.04,varios,1.20,Marcos ventanas interiores,ALTA
+"34CD, 34D2",line,"216.74, 26.08","218.64, 26.08",1.90,Marco ventana interior,ALTA
+"34F7, 34F8",line,"216.74, 30.",,,,

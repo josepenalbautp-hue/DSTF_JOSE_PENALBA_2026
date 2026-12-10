@@ -1,0 +1,9 @@
+﻿Tipo,Campos geométricos disponibles
+line,"start[x,y,z], end[x,y,z], length, angle, thickness"
+arc,"center[x,y,z], radius, startAngle, endAngle, startPoint[x,y,z], endPoint[x,y,z], length, area, totalAngle, thickness"
+polyline,"vertices[array[x,y,z]], numberOfVertices, closed, length, area, elevation, width, hasBulges"
+hatch,"pattern, area, numberOfLoops, patternScale, patternAngle, isSolidFill"
+blockreference,"name, position[x,y,z], rotation, scaleX/Y/Z"
+text,"text, position[x,y,z], height, rotation"
+mtext,"text, contents, position[x,y,z], height, width"
+layer,"name, on, frozen, locked, color, linetype, lineWeight"

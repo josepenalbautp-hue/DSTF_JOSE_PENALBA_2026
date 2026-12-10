@@ -1,0 +1,5 @@
+﻿Tipo,Total,Páginas extraídas
+line,744,"4 páginas (skip 0→600, take 200 c/u, última take 144) ✅"
+arc,217,2 páginas (200+17) ✅
+polyline,115,1 página completa ✅
+TOTAL,"1,076",Extracción 100% completa

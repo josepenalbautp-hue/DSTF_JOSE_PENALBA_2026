@@ -1,0 +1,11 @@
+﻿Handle,Tipo real,Capa real,Coordenadas,Planta asignada,Corrección
+2C0C,line,DOOR WINDOW 1 100,"Start: (41.64, 34.43) → End: (41.01, 16.44) L=18.00",Basement,✅ Clasificación anterior correcta
+2C0E,line,DOOR WINDOW 1 100,"Start: (32.96, 36.53) → End: (32.96, 36.37) L=0.15",Basement,✅ Correcto
+2C79,line,DOOR WINDOW 1 100,"Start: (26.23, 21.54) → End: (27.33, 21.54) L=1.10",Basement,✅ Correcto
+2C7A,line,DOOR WINDOW 1 100,"Start: (26.23, 21.34) → End: (27.33, 21.34) L=1.10",Basement,✅ Correcto
+2EDD,polyline,FURNITURE F 1 100,"Vértices: (69.72,22.86)→(69.86,22.93)→(70.00,22.86)",Ground,⚠️ CORRECCIÓN: En el informe anterior se clasificó como DOOR WINDOW. Es FURNITURE F 1 100.
+3642,polyline,DOOR WINDOW 1 100,"Vértices: (228.08,30.48)→(227.69,31.98) L=1.55",Third,✅ Correcto
+3643,polyline,DOOR WINDOW 1 100,"Vértices: (228.24,30.48)→(227.85,31.98) L=1.55",Third,✅ Correcto
+3649,polyline,DOOR WINDOW 1 100,"Vértices: (228.56,27.70)→(228.26,29.67) L=1.99",Third,✅ Correcto
+364A,polyline,DOOR WINDOW 1 100,"Vértices: (228.71,27.72)→(228.40,29.69) L=2.00",Third,✅ Correcto
+3660,polyline,DOOR WINDOW 1 100,"Vértices: (227.40,33.41)→(226.68,35.27) L=2.00",Third,✅ Correcto
