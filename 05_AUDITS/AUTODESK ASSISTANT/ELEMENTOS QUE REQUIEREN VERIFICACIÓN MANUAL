@@ -1,0 +1,9 @@
+﻿#,Elemento,Motivo
+1,Límites exactos de cada planta,No hay polilíneas de contorno de planta; los rangos son aproximados
+2,Separación puertas vs. ventanas,Misma capa DOOR WINDOW 1 100; requiere análisis geométrico visual
+3,Paredes exteriores vs. interiores,Sin subcapas diferenciadas; requiere referencia de contorno
+4,Aparatos sanitarios específicos,"Geometría primitiva, no bloques; requiere identificación visual"
+5,Entidades en zona de secciones/elevaciones,"Se detectaron entidades fuera del rango Y normal (Y > 50): polilíneas en FURNITURE F 1 100 con Y ≈ 56–76 (handles 32A8, 32AF, 32B4, 37F5, 38D8, 38DA, 3903–3907) — corresponden probablemente a secciones o elevaciones, no a plantas"
+6,Arcos de gran radio en WALL 1 100,"Arcos con r≈17–37 m (handles 2C0A–2C0F, 2D0E, 2D57, 81C9–81DB) — verificar si son fachadas curvas o elementos de sección"
+7,Clasificación completa por planta,Solo se paginaron 200/2150 líneas de WALL y 200/744 de DOOR WINDOW; la clasificación exhaustiva requeriría paginar todas las entidades
+8,"Capas gas, agua caliente, agua fría, SCI",Presentes y bloqueadas — contienen instalaciones MEP; no auditadas en este informe

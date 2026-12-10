@@ -1,0 +1,5 @@
+﻿Capa,Encendida,Congelada,Bloqueada,Color
+WALL 1 100,✅ Sí,❌ No,🔒 SÍ,"RGB(250,250,250)"
+DOOR WINDOW 1 100,✅ Sí,❌ No,🔒 SÍ,"RGB(102,102,102)"
+FURNITURE F 1 100,✅ Sí,❌ No,🔒 SÍ,"RGB(147,151,154)"
+HATCH F 1 100,✅ Sí,❌ No,🔒 SÍ,"RGB(201,201,201)"

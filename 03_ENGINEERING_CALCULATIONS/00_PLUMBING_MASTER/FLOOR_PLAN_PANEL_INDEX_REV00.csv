@@ -1,0 +1,7 @@
+﻿panel_order,floor_id,title_text,mtext_handle,layer,title_insert_x_m,title_insert_y_m,source_dxf,source_blob_sha,notes
+01,Basement,Basement Floor Plan,81BF,01-Text 1 100,25.39901782193189,15.61548874842969,DSTF_JOSE_PENALBA_ACS_REV03_GEOMETRY_EXPORT.dxf,7efb98b138203a8d394c12996cb39fc91769f3d5,MTEXT insertion point only; not floor-plan boundary or room dimension
+02,Ground,Ground Floor Plan,81C0,01-Text 1 100,71.81488322726156,13.10831310929734,DSTF_JOSE_PENALBA_ACS_REV03_GEOMETRY_EXPORT.dxf,7efb98b138203a8d394c12996cb39fc91769f3d5,MTEXT insertion point only; not floor-plan boundary or room dimension
+03,First,First Floor Plan,81C1,01-Text 1 100,123.9081556104504,14.84936821272436,DSTF_JOSE_PENALBA_ACS_REV03_GEOMETRY_EXPORT.dxf,7efb98b138203a8d394c12996cb39fc91769f3d5,MTEXT insertion point only; not floor-plan boundary or room dimension
+04,Second,Second Floor Plan,81C2,01-Text 1 100,174.3174841985918,14.8149735740821,DSTF_JOSE_PENALBA_ACS_REV03_GEOMETRY_EXPORT.dxf,7efb98b138203a8d394c12996cb39fc91769f3d5,MTEXT insertion point only; not floor-plan boundary or room dimension
+05,Third,Third Floor Plan,81C3,01-Text 1 100,216.7262750930125,14.90980343865243,DSTF_JOSE_PENALBA_ACS_REV03_GEOMETRY_EXPORT.dxf,7efb98b138203a8d394c12996cb39fc91769f3d5,MTEXT insertion point only; not floor-plan boundary or room dimension
+06,Roof,Roof Floor Plan,81C4,01-Text 1 100,265.7760275114223,14.87728799750567,DSTF_JOSE_PENALBA_ACS_REV03_GEOMETRY_EXPORT.dxf,7efb98b138203a8d394c12996cb39fc91769f3d5,MTEXT insertion point only; not floor-plan boundary or room dimension

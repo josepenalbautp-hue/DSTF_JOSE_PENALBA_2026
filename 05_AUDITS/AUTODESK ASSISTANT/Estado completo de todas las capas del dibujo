@@ -1,0 +1,24 @@
+﻿Capa,Encendida,Congelada,Bloqueada
+0,✅,❌,❌
+Defpoints,✅,❌,❌
+5,✅,❌,❌
+0.1,✅,❌,❌
+0.2,✅,❌,❌
+0.25,✅,❌,❌
+0.5,✅,❌,❌
+1,✅,❌,❌
+2,✅,❌,❌
+4,✅,❌,❌
+Layer1,✅,❌,❌
+WALL 1 100,✅,❌,🔒 Bloqueada
+DOOR WINDOW 1 100,✅,❌,🔒 Bloqueada
+FURNITURE F 1 100,✅,❌,🔒 Bloqueada
+HATCH F 1 100,✅,❌,🔒 Bloqueada
+TREE I 1 100,✅,❌,🔒 Bloqueada
+SEGMENTED 1 100,✅,❌,🔒 Bloqueada
+CUT 1 100,✅,❌,🔒 Bloqueada
+01-Text 1 100,✅,❌,🔒 Bloqueada
+gas,✅,❌,🔒 Bloqueada
+agua caliente,✅,❌,🔒 Bloqueada
+agua fría,✅,❌,🔒 Bloqueada
+SCI,✅,❌,🔒 Bloqueada
