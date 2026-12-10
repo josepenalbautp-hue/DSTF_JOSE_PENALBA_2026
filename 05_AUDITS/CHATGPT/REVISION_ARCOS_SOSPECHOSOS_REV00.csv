@@ -1,0 +1,9 @@
+﻿Handle,Centro_X,Centro_Y,Radio,Angulo_inicio_deg,Angulo_fin_deg,Longitud_reportada,Planta,Clasificacion_origen,Extremo_inicio_X_calculado,Extremo_inicio_Y_calculado,Extremo_fin_X_calculado,Extremo_fin_Y_calculado,Longitud_calculada
+2BFC,33.21,43.34,24.46,263,281,7.48,Basement,Marcado como arco de apertura de puerta,30.229,19.062,37.877,19.329,7.684
+2C46,28.96,-0.77,35.79,76,89,8.49,Basement,Marcado como arco de apertura de puerta grande; centro coincide con arco WALL 2C0A,37.618,33.957,29.585,35.015,8.12
+2E8F,74.96,-1.04,35.79,70,83,8.37,Ground,Marcado como arco de apertura de puerta grande; centro coincide con arcos WALL 32F7/32FA/3F67,87.201,32.592,79.322,34.483,8.12
+2BD0,48.46,59.41,25.89,240,255,6.78,Basement,Marcado como arco de apertura de puerta,35.515,36.989,41.759,34.402,6.778
+2E48,69.62,43.07,24.46,269,275,2.65,Ground,Marcado como arco de apertura de puerta,69.193,18.614,71.752,18.703,2.561
+2ECE,79.21,43.07,24.46,274,281,2.78,Ground,Marcado como arco de apertura de puerta,80.916,18.67,83.877,19.059,2.988
+2F5E,146.68,59.14,25.89,240,255,6.78,First,Marcado como arco de apertura de puerta grande,133.735,36.719,139.979,34.132,6.778
+2C8B,196.45,59.14,25.89,240,255,6.78,Second,Marcado como arco de apertura de puerta grande,183.505,36.719,189.749,34.132,6.778
